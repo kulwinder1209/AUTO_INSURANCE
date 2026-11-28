@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-11-28T14:05:50.093070Z",
+  "_captured_run_id": "r_5f3c3d4108b640f88b3f0deb7438b9b8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set KATE.INSURANCE has 100 observations and 11 variables.",
+    "NOTE: The data set KATE.INS_TOTAL has 100 observations and 13 variables.",
+    "NOTE: The data set KATE.INS has 100 observations and 14 variables.",
+    "NOTE: PROC FREQ",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

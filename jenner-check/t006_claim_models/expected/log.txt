@@ -1,0 +1,295 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's KATE library */
+4          libname KATE ".";
+NOTE: Library KATE assigned path=..
+5          /* small deterministic KATE.INSURANCE table (same columns as the merged freq+sev data) */
+6          data KATE.Insurance;
+7            length Brand $26 Gas $7 Region $18 Power $2;
+8            do PolicyID = 1 to 100;
+9              ClaimNb = (mod(PolicyID, 4) = 0) + (mod(PolicyID, 19) = 0);
+10             Exposure = 0.25 + mod(PolicyID * 7, 75) / 100;
+11             Power = substr("defgh", mod(PolicyID, 5) + 1, 1);
+12             CarAge = mod(PolicyID * 3, 12) + 1;
+13             DriverAge = 20 + 8 * mod(PolicyID * 3, 8);
+14             Brand = scan("Renault, Nissan or Citroen|Volkswagen, Audi, Skoda or Seat|Opel, General Motors or Ford|Fiat|Japanese (except Nissan) or Korean", mod(PolicyID * 3, 5) + 1, "|");
+15             if mod(PolicyID, 3) = 0 then Gas = "Diesel"; else Gas = "Regular";
+16             Region = scan("Centre|Ile-de-France|Bretagne|Pays-de-la-Loire", mod(PolicyID, 4) + 1, "|");
+17             Density = 50 + 400 * mod(PolicyID, 6);
+18             if ClaimNb > 0 then Severity = 500 + mod(PolicyID * 131, 4000); else Severity = 0;
+19             output;
+20           end;
+21         run;
+NOTE: DATA KATE.INSURANCE
+
+
+NOTE: The data set KATE.INSURANCE has 100 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         /* stand-in for KATE.INS_TOTAL: KATE.INSURANCE plus the age-band columns */
+23         data KATE.Ins_Total;
+24           set KATE.Insurance;
+25           length Age_group $15 CarAge_group $15;
+26           if DriverAge <= 20 then Age_group = "< 20";
+27           else if DriverAge <= 30 then Age_group = "21-30";
+28           else if DriverAge <= 40 then Age_group = "31-40";
+29           else if DriverAge <= 50 then Age_group = "41-50";
+30           else if DriverAge <= 60 then Age_group = "51-60";
+31           else if DriverAge <= 70 then Age_group = "61-70";
+32           else Age_group = "70 > ";
+33           if CarAge <= 5 then CarAge_group = "0-5";
+34           else if CarAge <= 10 then CarAge_group = "6-10";
+35           else if CarAge <= 15 then CarAge_group = "11-15";
+36           else if CarAge <= 20 then CarAge_group = "16-20";
+37           else if CarAge <= 25 then CarAge_group = "21-25";
+38           else CarAge_group = "25 > ";
+39         run;
+NOTE: DATA KATE.INS_TOTAL
+
+
+NOTE: There were 100 observations read from the data set KATE.INSURANCE.
+NOTE: The data set KATE.INS_TOTAL has 100 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         data Kate.Ins;
+42         set  Kate.Ins_Total;
+43         if ClaimNb = 0 then Status= 'NoClaims';
+44         else Status= 'Claim';
+45         run;
+NOTE: DATA KATE.INS
+
+
+NOTE: There were 100 observations read from the data set KATE.INS_TOTAL.
+NOTE: The data set KATE.INS has 100 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         DATA Kate.Ins1;
+47          SET Kate.Ins;
+48          Frequency = ClaimNb/ exposure;
+49          PureClaim = Severity/Exposure;
+50         RUN;
+NOTE: DATA KATE.INS1
+
+
+NOTE: There were 100 observations read from the data set KATE.INS.
+NOTE: The data set KATE.INS1 has 100 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         PROC PRINT DATA = Kate.Ins1 (OBS=10);
+52          VAR PureClaim Frequency ClaimNb exposure;
+53          FORMAT Frequency 12.;
+54         RUN;
+NOTE: PROC PRINT data=KATE.INS1
+
+NOTE: PROC PRINT completed: 10 observations printed, 4 variables
+55         data KATE.Ins(drop=PolicyID); *droping policy id since it has no use for our data;
+56         set Kate.Ins1;
+57         run;
+NOTE: DATA KATE.INS
+
+
+NOTE: There were 100 observations read from the data set KATE.INS1.
+NOTE: The data set KATE.INS has 100 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         proc surveyselect data=Kate.Ins
+59             out= MODEL_DATA /*exports to work library*/
+60             method=SRS    /*simple random sampling*/
+61             samprate=0.8     /* Wanted Training Dataset 80% */
+62             seed=1357924
+63             outall; /*includes all observations from the input data set
+64         	         and also each observation�s selection status*/
+65         run;
+NOTE: PROC SURVEYSELECT data=KATE.INS
+
+66
+67         PROC FREQ DATA = MODEL_DATA;
+68          TABLE Selected;
+69         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+70         proc print data=model_data (obs=5);run;
+NOTE: PROC PRINT data=WORK.MODEL_DATA
+
+NOTE: PROC PRINT completed: 5 observations printed, 16 variables
+71
+72         DATA TRAINING TESTING;
+73          SET MODEL_DATA;
+74          IF Selected EQ 1 THEN OUTPUT TRAINING;
+75          ELSE OUTPUT TESTING;
+76         RUN;
+NOTE: DATA WORK.TRAINING WORK.TESTING
+
+NOTE: Multi-output DATA step splits stream into: TRAINING TESTING
+
+NOTE: There were 100 observations read from the data set WORK.MODEL_DATA.
+NOTE: The data set WORK.TRAINING has 80 observations and 16 variables.
+NOTE: The data set WORK.TESTING has 20 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77
+78         proc contents data=TRAINING;run;
+NOTE: PROC CONTENTS data=WORK.TRAINING
+
+79         proc contents data=testing;run;
+NOTE: PROC CONTENTS data=WORK.TESTING
+
+80
+81
+82         proc genmod data = TRAINING;
+83         	weight Exposure;
+84         	class Power CarAge Driverage Brand Gas Region Density;
+85         	model Frequency = Power CarAge Driverage Brand Gas Region Density /
+86         	dist = poisson
+87         	link = log;
+88         ODS OUTPUT PARAMETERESTIMATES= parameters MODELFIT = MODELFIT ;
+89         output out = p_train_out resdev = dev_res pred = prediction;
+90         store model_freq_p;
+91         RUN;
+NOTE: PROC GENMOD data=WORK.TRAINING
+
+NOTE: Algorithm converged.
+NOTE: OUTPUT dataset 'WORK.P_TRAIN_OUT' created with 80 observations.
+NOTE: PROC GENMOD: item store model_freq_p written.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (2 destination(s))
+92
+93         proc sgplot data = p_train_out;
+94         	histogram dev_res;
+95         quit;
+NOTE: PROC SGPLOT data=WORK.P_TRAIN_OUT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+96
+97         data p_train_out;
+98         	set p_train_out;
+99         	claim_count_pred = prediction * Exposure;
+100        run;
+NOTE: DATA WORK.P_TRAIN_OUT
+
+
+NOTE: There were 80 observations read from the data set WORK.P_TRAIN_OUT.
+NOTE: The data set WORK.P_TRAIN_OUT has 80 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        /* prediction v.s. actual - checking bias;*/
+103        proc summary data = p_train_out nway missing;
+104        	var claim_count_pred claimnb;
+105        	output out = p_bias_check sum=;
+106        quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.P_BIAS_CHECK has 1 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+107
+108
+109        proc plm restore= model_freq_p;
+110           score data= testing out= p_test predicted = res / ilink;
+111        run;
+NOTE: PROC PLM restore=WORK.MODEL_FREQ_P
+
+NOTE: PROC PLM: loaded 7 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+112
+113        data p_test;
+114        	set p_test;
+115        	claim_count_pred = predicted * Exposure;
+116        	r2 = claim_count_pred - claimnb;
+117        run;
+NOTE: DATA WORK.P_TEST
+
+NOTE: Variable predicted is uninitialized.
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      20 at 115:31   20 at 116:24
+
+NOTE: There were 20 observations read from the data set WORK.P_TEST.
+NOTE: The data set WORK.P_TEST has 20 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+118
+119
+120
+121        * prediction v.s. actual - checking bias on test data;
+122        proc summary data = p_test nway missing;
+123        	var claim_count_pred claimnb r2;
+124        	output out = p_bias_check_test sum=;
+125        quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.P_BIAS_CHECK_TEST has 1 observations and 5 variables.
+NOTE: PROC SUMMARY statement used.
+126
+127
+128        /*solution 2: apply offset option*/
+129        proc genmod data = training;
+130        	class Power CarAge Driverage Brand Gas Region Density;
+131        	model claimnb = Power CarAge Driverage Brand Gas Region Density /
+132        	dist = poisson
+133        	link = log
+134        	offset = exposure;
+135        ODS OUTPUT PARAMETERESTIMATES= parameters MODELFIT = MODELFIT ;
+136        output out = p_train_out2 resdev = dev_res pred = prediction;
+137        store model_freq_p2;
+138        RUN;
+NOTE: PROC GENMOD data=WORK.TRAINING
+
+NOTE: Algorithm converged.
+NOTE: OUTPUT dataset 'WORK.P_TRAIN_OUT2' created with 80 observations.
+NOTE: PROC GENMOD: item store model_freq_p2 written.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (2 destination(s))
+139
+140        proc sgplot data = p_train_out2;
+141        	histogram dev_res;
+142        quit;
+NOTE: PROC SGPLOT data=WORK.P_TRAIN_OUT2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+143
+144        /* prediction v.s. actual - checking bias;*/
+145        proc summary data = p_train_out2 nway missing;
+146        	var prediction claimnb;
+147        	output out = p_bias_check_train2 sum=;
+148        quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.P_BIAS_CHECK_TRAIN2 has 1 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+149
+150
+151        proc plm restore= model_freq_p2;
+152           score data= testing out= p_test2 predicted residual/ ilink;
+153        run;
+NOTE: PROC PLM restore=WORK.MODEL_FREQ_P2
+
+NOTE: PROC PLM: loaded 7 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+154
+155        data p_test2;
+156        	set p_test2;
+157        	r2 = predicted - claimnb;
+158        run;
+NOTE: DATA WORK.P_TEST2
+
+
+NOTE: There were 20 observations read from the data set WORK.P_TEST2.
+NOTE: The data set WORK.P_TEST2 has 20 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+159
+160        * prediction v.s. actual - checking bias on test data;
+161        proc summary data = p_test2 nway missing;
+162        	var predicted claimnb r2;
+163        	output out = p_bias_check_test2 sum=;
+164        quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.P_BIAS_CHECK_TEST2 has 1 observations and 5 variables.
+NOTE: PROC SUMMARY statement used.

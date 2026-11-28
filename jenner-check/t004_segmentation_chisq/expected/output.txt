@@ -1,0 +1,119 @@
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     1
+
+                                                   The FREQ Procedure
+
+                                            Table of CarAge_group by Status
+
+                                          CarAge_group     Status
+
+                                          Frequency|Claim   |NoClaims|  Total
+                                          ---------+--------+--------+
+                                          0-5      |     26 |     24 |     50
+                                          ---------+--------+--------+
+                                          6-10     |      3 |     47 |     50
+                                          ---------+--------+--------+
+                                          Total          29       71      100
+
+                                     Statistics for Table of CarAge_group by Status
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1     25.6921    <.0001
+                                 Likelihood Ratio Chi-Square    1     28.4989    <.0001
+                                 Continuity Adj. Chi-Square     1     23.5066    <.0001
+                                 Mantel-Haenszel Chi-Square     1     25.4352    <.0001
+                                 Phi Coefficient                       0.5069
+                                 Contingency Coefficient               0.4521
+                                 Cramer's V                            0.5069
+
+                                 Fisher's Exact Test
+                                 ----------------------------------
+                                 Cell (1,1) Frequency (F)                           26
+                                 Left-sided Pr <= F                             1.0000
+                                 Right-sided Pr >= F                            <.0001
+
+                                 Table Probability (P)                          <.0001
+                                 Two-sided Pr <= P                              <.0001
+
+                                                   Sample Size = 100
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     2
+
+                                                   The FREQ Procedure
+
+                                              Table of Age_group by Brand
+
+                             Age_group     Brand
+
+                             Frequency|Fiat    |Japanese|Opel, Ge|Renault,|Volkswag|  Total
+                                      |        | (except|neral Mo| Nissan |en, Audi|
+                                      |        | Nissan)|tors or |or Citro|, Skoda |
+                                      |        | o      |Fo      |en      |or      |
+                             ---------+--------+--------+--------+--------+--------+
+                             21-30    |      3 |      3 |      3 |      2 |      2 |     13
+                             ---------+--------+--------+--------+--------+--------+
+                             31-40    |      3 |      2 |      3 |      2 |      2 |     12
+                             ---------+--------+--------+--------+--------+--------+
+                             41-50    |      3 |      2 |      3 |      2 |      3 |     13
+                             ---------+--------+--------+--------+--------+--------+
+                             51-60    |      4 |      4 |      5 |      6 |      6 |     25
+                             ---------+--------+--------+--------+--------+--------+
+                             61-70    |      2 |      3 |      2 |      3 |      3 |     13
+                             ---------+--------+--------+--------+--------+--------+
+                             70 >     |      2 |      3 |      2 |      3 |      2 |     12
+                             ---------+--------+--------+--------+--------+--------+
+                             < 20     |      3 |      3 |      2 |      2 |      2 |     12
+                             ---------+--------+--------+--------+--------+--------+
+                             Total          20       20       20       20       20      100
+
+                                       Statistics for Table of Age_group by Brand
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    24      3.6846    1.0000
+                                 Likelihood Ratio Chi-Square   24      3.7057    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0514    0.8207
+                                 Phi Coefficient                       0.1920
+                                 Contingency Coefficient               0.1885
+                                 Cramer's V                            0.0960
+
+            WARNING: 86% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                   Sample Size = 100
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                Table of Region by Brand
+
+                         Region           Brand
+
+                         Frequency       |Fiat    |Japanese|Opel, Ge|Renault,|Volkswag|  Total
+                                         |        | (except|neral Mo| Nissan |en, Audi|
+                                         |        | Nissan)|tors or |or Citro|, Skoda |
+                                         |        | o      |Fo      |en      |or      |
+                         ----------------+--------+--------+--------+--------+--------+
+                         Bretagne        |      5 |      5 |      5 |      5 |      5 |     25
+                         ----------------+--------+--------+--------+--------+--------+
+                         Centre          |      5 |      5 |      5 |      5 |      5 |     25
+                         ----------------+--------+--------+--------+--------+--------+
+                         Ile-de-France   |      5 |      5 |      5 |      5 |      5 |     25
+                         ----------------+--------+--------+--------+--------+--------+
+                         Pays-de-la-Loire|      5 |      5 |      5 |      5 |      5 |     25
+                         ----------------+--------+--------+--------+--------+--------+
+                         Total                 20       20       20       20       20      100
+
+                                        Statistics for Table of Region by Brand
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    12      0.0000    1.0000
+                                 Likelihood Ratio Chi-Square   12      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0000    1.0000
+                                 Phi Coefficient                       0.0000
+                                 Contingency Coefficient               0.0000
+                                 Cramer's V                            0.0000
+
+                                                   Sample Size = 100
+

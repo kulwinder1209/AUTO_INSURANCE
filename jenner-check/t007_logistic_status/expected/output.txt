@@ -1,0 +1,1244 @@
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                           Input Data Set         INS       
+                                           Random Number Seed     1357924   
+                                           Sampling Rate          0.8       
+                                           Selection Probability  0.8       
+                                           Sampling Weight        1.25      
+                                           Output Data Set        MODEL_DATA
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                           Selected    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           0                  20     20.00           20        20.00
+                           1                  80     80.00          100       100.00
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     3
+
+                                                                                          C
+                                                                                          a
+                                                                                          r
+                                                                       D             A    A               F       P
+    S                                                           E      r        S    g    g               r       u
+    e                                                       C   x      i   D    e    e    e               e       r
+    l                                           R           l   p   C  v   e    v    _    _      S        q       e
+    e             B                             e         P a   o   a  e   n    e    g    g      t        u       C
+    c             r                             g         o i   s   r  r   s    r    r    r      a        e       l
+  O t             a                 G           i         w m   u   A  A   i    i    o    o      t        n       a
+  b e             n                 a           o         e N   r   g  g   t    t    u    u      u        c       i
+  s d             d                 s           n         r b   e   e  e   y    y    p    p      s        y       m
+
+  1 1 Fiat                       Regular Ile-de-France    e 0 0.32  4 44  450    0 41-50 0-5  NoClaims 0.00000    0.00
+  2 0 Volkswagen, Audi, Skoda or Regular Bretagne         f 0 0.39  7 68  850    0 61-70 6-10 NoClaims 0.00000    0.00
+  3 1 Japanese (except Nissan) o Diesel  Pays-de-la-Loire g 0 0.46 10 28 1250    0 21-30 6-10 NoClaims 0.00000    0.00
+  4 1 Opel, General Motors or Fo Regular Centre           h 1 0.53  1 52 1650 1024 51-60 0-5  Claim    1.88679 1932.08
+  5 1 Renault, Nissan or Citroen Regular Ile-de-France    d 0 0.60  4 76 2050    0 70 >  0-5  NoClaims 0.00000    0.00
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TRAINING          Observations          80
+                          Member Type          DATA                   Variables             16
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 14:06:10    Deleted Observations  0
+                          Last Modified        11/28/2026 14:06:10    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ddf9a94544414a34ae0e46c7c5442611/work/b57a58b7-9cb3-4813-b175-bafd2c67b95e/training.parquet
+Inode Number       908779
+Access Permission  rw-r--r--
+File Size (bytes)  13384
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                           12    Age_group       Char     15
+                                            2    Brand           Char     26
+                                            8    CarAge          Num       8
+                                           13    CarAge_group    Char     15
+                                            6    ClaimNb         Num       8
+                                           10    Density         Num       8
+                                            9    DriverAge       Num       8
+                                            7    Exposure        Num       8
+                                           15    Frequency       Num       8
+                                            3    Gas             Char      7
+                                            5    Power           Char      2
+                                           16    PureClaim       Num       8
+                                            4    Region          Char     18
+                                            1    Selected        Num       8
+                                           11    Severity        Num       8
+                                           14    Status          Char      8
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TESTING           Observations          20
+                          Member Type          DATA                   Variables             16
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 14:06:10    Deleted Observations  0
+                          Last Modified        11/28/2026 14:06:10    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ddf9a94544414a34ae0e46c7c5442611/work/b57a58b7-9cb3-4813-b175-bafd2c67b95e/testing.parquet
+Inode Number       908780
+Access Permission  rw-r--r--
+File Size (bytes)  12128
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                           12    Age_group       Char     15
+                                            2    Brand           Char     26
+                                            8    CarAge          Num       8
+                                           13    CarAge_group    Char     15
+                                            6    ClaimNb         Num       8
+                                           10    Density         Num       8
+                                            9    DriverAge       Num       8
+                                            7    Exposure        Num       8
+                                           15    Frequency       Num       8
+                                            3    Gas             Char      7
+                                            5    Power           Char      2
+                                           16    PureClaim       Num       8
+                                            4    Region          Char     18
+                                            1    Selected        Num       8
+                                           11    Severity        Num       8
+                                           14    Status          Char      8
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     6
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.MODEL_DATA 
+                                      Response Variable          Status          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+                                         Probability modeled is Status='Claim'  
+
+                                        Ordered Value  Status    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  NoClaims               55
+                                                    2  Claim                  25
+
+                                                Class Level Information                                               
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               1         0         0         0         0         0         0         0
+            0.27                               0         1         0         0         0         0         0         0
+            0.29                               0         0         1         0         0         0         0         0
+            0.3                                0         0         0         1         0         0         0         0
+            0.31                               0         0         0         0         1         0         0         0
+            0.32                               0         0         0         0         0         1         0         0
+            0.33                               0         0         0         0         0         0         1         0
+            0.34                               0         0         0         0         0         0         0         1
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                  1         0         0         0                                        
+            e                                  0         1         0         0                                        
+            f                                  0         0         1         0                                        
+            g                                  0         0         0         1                                        
+            h                                 -1        -1        -1        -1                                        
+ CarAge     1                                  1         0         0                                                  
+            4                                  0         1         0                                                  
+            7                                  0         0         1                                                  
+            10                                -1        -1        -1                                                  
+ DriverAge  20                                 1         0         0         0         0         0         0          
+            28                                 0         1         0         0         0         0         0          
+            36                                 0         0         1         0         0         0         0          
+            44                                 0         0         0         1         0         0         0          
+            52                                 0         0         0         0         1         0         0          
+            60                                 0         0         0         0         0         1         0          
+            68                                 0         0         0         0         0         0         1          
+            76                                -1        -1        -1        -1        -1        -1        -1          
+ Brand      Fiat                               1         0         0         0                                        
+            Japanese (except Nissan) o         0         1         0         0                                        
+            Opel, General Motors or Fo         0         0         1         0                                        
+            Renault, Nissan or Citroen         0         0         0         1                                        
+            Volkswagen, Audi, Skoda or        -1        -1        -1        -1                                        
+ Gas        Diesel                             1                                                                      
+            Regular                           -1                                                                      
+ Region     Bretagne                           1         0         0                                                  
+            Centre                             0         1         0                                                  
+            Ile-de-France                      0         0         1                                                  
+            Pays-de-la-Loire                  -1        -1        -1                                                  
+ Density    50                                 1         0         0         0         0                              
+            450                                0         1         0         0         0                              
+            850                                0         0         1         0         0                              
+            1250                               0         0         0         1         0                              
+            1650                               0         0         0         0         1                              
+            2050                              -1        -1        -1        -1        -1                              
+ Severity   0                                  1         0         0         0         0         0         0         0
+            552                                0         1         0         0         0         0         0         0
+            692                                0         0         1         0         0         0         0         0
+            884                                0         0         0         1         0         0         0         0
+            945                                0         0         0         0         1         0         0         0
+            1024                               0         0         0         0         0         1         0         0
+            1216                               0         0         0         0         0         0         1         0
+            1408                               0         0         0         0         0         0         0         1
+            1478                               0         0         0         0         0         0         0         0
+            1548                               0         0         0         0         0         0         0         0
+            1600                               0         0         0         0         0         0         0         0
+            1740                               0         0         0         0         0         0         0         0
+            1932                               0         0         0         0         0         0         0         0
+            2264                               0         0         0         0         0         0         0         0
+            2596                               0         0         0         0         0         0         0         0
+            2788                               0         0         0         0         0         0         0         0
+            2980                               0         0         0         0         0         0         0         0
+            2989                               0         0         0         0         0         0         0         0
+            3120                               0         0         0         0         0         0         0         0
+            3312                               0         0         0         0         0         0         0         0
+            3504                               0         0         0         0         0         0         0         0
+            3644                               0         0         0         0         0         0         0         0
+            3967                               0         0         0         0         0         0         0         0
+            4028                               0         0         0         0         0         0         0         0
+            4168                               0         0         0         0         0         0         0         0
+            4360                              -1        -1        -1        -1        -1        -1        -1        -1
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               1         0         0         0         0         0         0         0
+            0.36                               0         1         0         0         0         0         0         0
+            0.37                               0         0         1         0         0         0         0         0
+            0.4                                0         0         0         1         0         0         0         0
+            0.41                               0         0         0         0         1         0         0         0
+            0.43                               0         0         0         0         0         1         0         0
+            0.44                               0         0         0         0         0         0         1         0
+            0.45                               0         0         0         0         0         0         0         1
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                  0         0         0         0         0         0         0         0
+            552                                0         0         0         0         0         0         0         0
+            692                                0         0         0         0         0         0         0         0
+            884                                0         0         0         0         0         0         0         0
+            945                                0         0         0         0         0         0         0         0
+            1024                               0         0         0         0         0         0         0         0
+            1216                               0         0         0         0         0         0         0         0
+            1408                               0         0         0         0         0         0         0         0
+            1478                               1         0         0         0         0         0         0         0
+            1548                               0         1         0         0         0         0         0         0
+            1600                               0         0         1         0         0         0         0         0
+            1740                               0         0         0         1         0         0         0         0
+            1932                               0         0         0         0         1         0         0         0
+            2264                               0         0         0         0         0         1         0         0
+            2596                               0         0         0         0         0         0         1         0
+            2788                               0         0         0         0         0         0         0         1
+            2980                               0         0         0         0         0         0         0         0
+            2989                               0         0         0         0         0         0         0         0
+            3120                               0         0         0         0         0         0         0         0
+            3312                               0         0         0         0         0         0         0         0
+            3504                               0         0         0         0         0         0         0         0
+            3644                               0         0         0         0         0         0         0         0
+            3967                               0         0         0         0         0         0         0         0
+            4028                               0         0         0         0         0         0         0         0
+            4168                               0         0         0         0         0         0         0         0
+            4360                              -1        -1        -1        -1        -1        -1        -1        -1
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               1         0         0         0         0         0         0         0
+            0.47                               0         1         0         0         0         0         0         0
+            0.48                               0         0         1         0         0         0         0         0
+            0.49                               0         0         0         1         0         0         0         0
+            0.5                                0         0         0         0         1         0         0         0
+            0.51                               0         0         0         0         0         1         0         0
+            0.52                               0         0         0         0         0         0         1         0
+            0.53                               0         0         0         0         0         0         0         1
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                  0         0         0         0         0         0         0         0
+            552                                0         0         0         0         0         0         0         0
+            692                                0         0         0         0         0         0         0         0
+            884                                0         0         0         0         0         0         0         0
+            945                                0         0         0         0         0         0         0         0
+            1024                               0         0         0         0         0         0         0         0
+            1216                               0         0         0         0         0         0         0         0
+            1408                               0         0         0         0         0         0         0         0
+            1478                               0         0         0         0         0         0         0         0
+            1548                               0         0         0         0         0         0         0         0
+            1600                               0         0         0         0         0         0         0         0
+            1740                               0         0         0         0         0         0         0         0
+            1932                               0         0         0         0         0         0         0         0
+            2264                               0         0         0         0         0         0         0         0
+            2596                               0         0         0         0         0         0         0         0
+            2788                               0         0         0         0         0         0         0         0
+            2980                               1         0         0         0         0         0         0         0
+            2989                               0         1         0         0         0         0         0         0
+            3120                               0         0         1         0         0         0         0         0
+            3312                               0         0         0         1         0         0         0         0
+            3504                               0         0         0         0         1         0         0         0
+            3644                               0         0         0         0         0         1         0         0
+            3967                               0         0         0         0         0         0         1         0
+            4028                               0         0         0         0         0         0         0         1
+            4168                               0         0         0         0         0         0         0         0
+            4360                              -1        -1        -1        -1        -1        -1        -1        -1
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               1         0         0         0         0         0         0         0
+            0.55                               0         1         0         0         0         0         0         0
+            0.56                               0         0         1         0         0         0         0         0
+            0.57                               0         0         0         1         0         0         0         0
+            0.59                               0         0         0         0         1         0         0         0
+            0.6                                0         0         0         0         0         1         0         0
+            0.61                               0         0         0         0         0         0         1         0
+            0.62                               0         0         0         0         0         0         0         1
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                  0                                                                      
+            552                                0                                                                      
+            692                                0                                                                      
+            884                                0                                                                      
+            945                                0                                                                      
+            1024                               0                                                                      
+            1216                               0                                                                      
+            1408                               0                                                                      
+            1478                               0                                                                      
+            1548                               0                                                                      
+            1600                               0                                                                      
+            1740                               0                                                                      
+            1932                               0                                                                      
+            2264                               0                                                                      
+            2596                               0                                                                      
+            2788                               0                                                                      
+            2980                               0                                                                      
+            2989                               0                                                                      
+            3120                               0                                                                      
+            3312                               0                                                                      
+            3504                               0                                                                      
+            3644                               0                                                                      
+            3967                               0                                                                      
+            4028                               0                                                                      
+            4168                               1                                                                      
+            4360                              -1                                                                      
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               1         0         0         0         0         0         0         0
+            0.67                               0         1         0         0         0         0         0         0
+            0.68                               0         0         1         0         0         0         0         0
+            0.69                               0         0         0         1         0         0         0         0
+            0.7                                0         0         0         0         1         0         0         0
+            0.71                               0         0         0         0         0         1         0         0
+            0.72                               0         0         0         0         0         0         1         0
+            0.73                               0         0         0         0         0         0         0         1
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                                                                                         
+            552                                                                                                       
+            692                                                                                                       
+            884                                                                                                       
+            945                                                                                                       
+            1024                                                                                                      
+            1216                                                                                                      
+            1408                                                                                                      
+            1478                                                                                                      
+            1548                                                                                                      
+            1600                                                                                                      
+            1740                                                                                                      
+            1932                                                                                                      
+            2264                                                                                                      
+            2596                                                                                                      
+            2788                                                                                                      
+            2980                                                                                                      
+            2989                                                                                                      
+            3120                                                                                                      
+            3312                                                                                                      
+            3504                                                                                                      
+            3644                                                                                                      
+            3967                                                                                                      
+            4028                                                                                                      
+            4168                                                                                                      
+            4360                                                                                                      
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               1         0         0         0         0         0         0         0
+            0.75                               0         1         0         0         0         0         0         0
+            0.76                               0         0         1         0         0         0         0         0
+            0.77                               0         0         0         1         0         0         0         0
+            0.79                               0         0         0         0         1         0         0         0
+            0.8                                0         0         0         0         0         1         0         0
+            0.81                               0         0         0         0         0         0         1         0
+            0.82                               0         0         0         0         0         0         0         1
+            0.83                               0         0         0         0         0         0         0         0
+            0.84                               0         0         0         0         0         0         0         0
+            0.86                               0         0         0         0         0         0         0         0
+            0.87                               0         0         0         0         0         0         0         0
+            0.88                               0         0         0         0         0         0         0         0
+            0.89                               0         0         0         0         0         0         0         0
+            0.9                                0         0         0         0         0         0         0         0
+            0.91                               0         0         0         0         0         0         0         0
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                                                                                         
+            552                                                                                                       
+            692                                                                                                       
+            884                                                                                                       
+            945                                                                                                       
+            1024                                                                                                      
+            1216                                                                                                      
+            1408                                                                                                      
+            1478                                                                                                      
+            1548                                                                                                      
+            1600                                                                                                      
+            1740                                                                                                      
+            1932                                                                                                      
+            2264                                                                                                      
+            2596                                                                                                      
+            2788                                                                                                      
+            2980                                                                                                      
+            2989                                                                                                      
+            3120                                                                                                      
+            3312                                                                                                      
+            3504                                                                                                      
+            3644                                                                                                      
+            3967                                                                                                      
+            4028                                                                                                      
+            4168                                                                                                      
+            4360                                                                                                      
+
+                                                                       Design Variables
+ Class      Value                                                                                                     
+ ---------  --------------------------  --------  --------  --------  --------  --------  --------  --------  --------
+ Exposure   0.26                               0         0         0         0         0         0         0         0
+            0.27                               0         0         0         0         0         0         0         0
+            0.29                               0         0         0         0         0         0         0         0
+            0.3                                0         0         0         0         0         0         0         0
+            0.31                               0         0         0         0         0         0         0         0
+            0.32                               0         0         0         0         0         0         0         0
+            0.33                               0         0         0         0         0         0         0         0
+            0.34                               0         0         0         0         0         0         0         0
+            0.35                               0         0         0         0         0         0         0         0
+            0.36                               0         0         0         0         0         0         0         0
+            0.37                               0         0         0         0         0         0         0         0
+            0.4                                0         0         0         0         0         0         0         0
+            0.41                               0         0         0         0         0         0         0         0
+            0.43                               0         0         0         0         0         0         0         0
+            0.44                               0         0         0         0         0         0         0         0
+            0.45                               0         0         0         0         0         0         0         0
+            0.46                               0         0         0         0         0         0         0         0
+            0.47                               0         0         0         0         0         0         0         0
+            0.48                               0         0         0         0         0         0         0         0
+            0.49                               0         0         0         0         0         0         0         0
+            0.5                                0         0         0         0         0         0         0         0
+            0.51                               0         0         0         0         0         0         0         0
+            0.52                               0         0         0         0         0         0         0         0
+            0.53                               0         0         0         0         0         0         0         0
+            0.54                               0         0         0         0         0         0         0         0
+            0.55                               0         0         0         0         0         0         0         0
+            0.56                               0         0         0         0         0         0         0         0
+            0.57                               0         0         0         0         0         0         0         0
+            0.59                               0         0         0         0         0         0         0         0
+            0.6                                0         0         0         0         0         0         0         0
+            0.61                               0         0         0         0         0         0         0         0
+            0.62                               0         0         0         0         0         0         0         0
+            0.66                               0         0         0         0         0         0         0         0
+            0.67                               0         0         0         0         0         0         0         0
+            0.68                               0         0         0         0         0         0         0         0
+            0.69                               0         0         0         0         0         0         0         0
+            0.7                                0         0         0         0         0         0         0         0
+            0.71                               0         0         0         0         0         0         0         0
+            0.72                               0         0         0         0         0         0         0         0
+            0.73                               0         0         0         0         0         0         0         0
+            0.74                               0         0         0         0         0         0         0         0
+            0.75                               0         0         0         0         0         0         0         0
+            0.76                               0         0         0         0         0         0         0         0
+            0.77                               0         0         0         0         0         0         0         0
+            0.79                               0         0         0         0         0         0         0         0
+            0.8                                0         0         0         0         0         0         0         0
+            0.81                               0         0         0         0         0         0         0         0
+            0.82                               0         0         0         0         0         0         0         0
+            0.83                               1         0         0         0         0         0         0         0
+            0.84                               0         1         0         0         0         0         0         0
+            0.86                               0         0         1         0         0         0         0         0
+            0.87                               0         0         0         1         0         0         0         0
+            0.88                               0         0         0         0         1         0         0         0
+            0.89                               0         0         0         0         0         1         0         0
+            0.9                                0         0         0         0         0         0         1         0
+            0.91                               0         0         0         0         0         0         0         1
+            0.92                               0         0         0         0         0         0         0         0
+            0.93                               0         0         0         0         0         0         0         0
+            0.95                               0         0         0         0         0         0         0         0
+            0.96                               0         0         0         0         0         0         0         0
+            0.98                               0         0         0         0         0         0         0         0
+            0.99                              -1        -1        -1        -1        -1        -1        -1        -1
+ Power      d                                                                                                         
+            e                                                                                                         
+            f                                                                                                         
+            g                                                                                                         
+            h                                                                                                         
+ CarAge     1                                                                                                         
+            4                                                                                                         
+            7                                                                                                         
+            10                                                                                                        
+ DriverAge  20                                                                                                        
+            28                                                                                                        
+            36                                                                                                        
+            44                                                                                                        
+            52                                                                                                        
+            60                                                                                                        
+            68                                                                                                        
+            76                                                                                                        
+ Brand      Fiat                                                                                                      
+            Japanese (except Nissan) o                                                                                
+            Opel, General Motors or Fo                                                                                
+            Renault, Nissan or Citroen                                                                                
+            Volkswagen, Audi, Skoda or                                                                                
+ Gas        Diesel                                                                                                    
+            Regular                                                                                                   
+ Region     Bretagne                                                                                                  
+            Centre                                                                                                    
+            Ile-de-France                                                                                             
+            Pays-de-la-Loire                                                                                          
+ Density    50                                                                                                        
+            450                                                                                                       
+            850                                                                                                       
+            1250                                                                                                      
+            1650                                                                                                      
+            2050                                                                                                      
+ Severity   0                                                                                                         
+            552                                                                                                       
+            692                                                                                                       
+            884                                                                                                       
+            945                                                                                                       
+            1024                                                                                                      
+            1216                                                                                                      
+            1408                                                                                                      
+            1478                                                                                                      
+            1548                                                                                                      
+            1600                                                                                                      
+            1740                                                                                                      
+            1932                                                                                                      
+            2264                                                                                                      
+            2596                                                                                                      
+            2788                                                                                                      
+            2980                                                                                                      
+            2989                                                                                                      
+            3120                                                                                                      
+            3312                                                                                                      
+            3504                                                                                                      
+            3644                                                                                                      
+            3967                                                                                                      
+            4028                                                                                                      
+            4168                                                                                                      
+            4360                                                                                                      
+
+                                                                       Design Variables
+                Class      Value                                                                       
+                ---------  --------------------------  --------  --------  --------  --------  --------
+                Exposure   0.26                               0         0         0         0         0
+                           0.27                               0         0         0         0         0
+                           0.29                               0         0         0         0         0
+                           0.3                                0         0         0         0         0
+                           0.31                               0         0         0         0         0
+                           0.32                               0         0         0         0         0
+                           0.33                               0         0         0         0         0
+                           0.34                               0         0         0         0         0
+                           0.35                               0         0         0         0         0
+                           0.36                               0         0         0         0         0
+                           0.37                               0         0         0         0         0
+                           0.4                                0         0         0         0         0
+                           0.41                               0         0         0         0         0
+                           0.43                               0         0         0         0         0
+                           0.44                               0         0         0         0         0
+                           0.45                               0         0         0         0         0
+                           0.46                               0         0         0         0         0
+                           0.47                               0         0         0         0         0
+                           0.48                               0         0         0         0         0
+                           0.49                               0         0         0         0         0
+                           0.5                                0         0         0         0         0
+                           0.51                               0         0         0         0         0
+                           0.52                               0         0         0         0         0
+                           0.53                               0         0         0         0         0
+                           0.54                               0         0         0         0         0
+                           0.55                               0         0         0         0         0
+                           0.56                               0         0         0         0         0
+                           0.57                               0         0         0         0         0
+                           0.59                               0         0         0         0         0
+                           0.6                                0         0         0         0         0
+                           0.61                               0         0         0         0         0
+                           0.62                               0         0         0         0         0
+                           0.66                               0         0         0         0         0
+                           0.67                               0         0         0         0         0
+                           0.68                               0         0         0         0         0
+                           0.69                               0         0         0         0         0
+                           0.7                                0         0         0         0         0
+                           0.71                               0         0         0         0         0
+                           0.72                               0         0         0         0         0
+                           0.73                               0         0         0         0         0
+                           0.74                               0         0         0         0         0
+                           0.75                               0         0         0         0         0
+                           0.76                               0         0         0         0         0
+                           0.77                               0         0         0         0         0
+                           0.79                               0         0         0         0         0
+                           0.8                                0         0         0         0         0
+                           0.81                               0         0         0         0         0
+                           0.82                               0         0         0         0         0
+                           0.83                               0         0         0         0         0
+                           0.84                               0         0         0         0         0
+                           0.86                               0         0         0         0         0
+                           0.87                               0         0         0         0         0
+                           0.88                               0         0         0         0         0
+                           0.89                               0         0         0         0         0
+                           0.9                                0         0         0         0         0
+                           0.91                               0         0         0         0         0
+                           0.92                               1         0         0         0         0
+                           0.93                               0         1         0         0         0
+                           0.95                               0         0         1         0         0
+                           0.96                               0         0         0         1         0
+                           0.98                               0         0         0         0         1
+                           0.99                              -1        -1        -1        -1        -1
+                Power      d                                                                           
+                           e                                                                           
+                           f                                                                           
+                           g                                                                           
+                           h                                                                           
+                CarAge     1                                                                           
+                           4                                                                           
+                           7                                                                           
+                           10                                                                          
+                DriverAge  20                                                                          
+                           28                                                                          
+                           36                                                                          
+                           44                                                                          
+                           52                                                                          
+                           60                                                                          
+                           68                                                                          
+                           76                                                                          
+                Brand      Fiat                                                                        
+                           Japanese (except Nissan) o                                                  
+                           Opel, General Motors or Fo                                                  
+                           Renault, Nissan or Citroen                                                  
+                           Volkswagen, Audi, Skoda or                                                  
+                Gas        Diesel                                                                      
+                           Regular                                                                     
+                Region     Bretagne                                                                    
+                           Centre                                                                      
+                           Ile-de-France                                                               
+                           Pays-de-la-Loire                                                            
+                Density    50                                                                          
+                           450                                                                         
+                           850                                                                         
+                           1250                                                                        
+                           1650                                                                        
+                           2050                                                                        
+                Severity   0                                                                           
+                           552                                                                         
+                           692                                                                         
+                           884                                                                         
+                           945                                                                         
+                           1024                                                                        
+                           1216                                                                        
+                           1408                                                                        
+                           1478                                                                        
+                           1548                                                                        
+                           1600                                                                        
+                           1740                                                                        
+                           1932                                                                        
+                           2264                                                                        
+                           2596                                                                        
+                           2788                                                                        
+                           2980                                                                        
+                           2989                                                                        
+                           3120                                                                        
+                           3312                                                                        
+                           3504                                                                        
+                           3644                                                                        
+                           3967                                                                        
+                           4028                                                                        
+                           4168                                                                        
+                           4360                                                                        
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 99.374
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               80.0000        76      0.3547
+
+                                             Step 1. Effect Region entered:
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               101.374                    36.873
+                                  SC                103.756                    46.402
+                                  -2 Log L           99.374                    28.873
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     70.5004         3      <.0001
+                                   Score                62.7597         3      <.0001
+                                   Wald                  0.3894         3      0.9424
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               59.0000        73      0.8822
+
+                                           Step 2. Effect Region is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 99.374
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               80.0000        76      0.3547
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                  
+
+                            Effect
+                Step  Entered   Removed         DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+            --------  --------  --------  --------  ---------  ----------------  ---------------  ----------
+                   1  Region                     3          1           62.7597                       <.0001
+                   2            Region           3          0                             0.3894      0.9424
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+                  ---------  --------  --------  --------------  ---------------  ----------  --------
+                  Intercept         1   -0.7885          0.2412          10.6849      0.0011     0.455
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                   1375  c             0.500
+

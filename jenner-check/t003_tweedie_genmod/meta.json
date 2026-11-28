@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_tweedie_genmod",
+  "source_file": "Genmod_guidance.sas",
+  "source_blob_sha": "fcdd96ff580ee861f1d4a986b3e39478738156f7",
+  "source_commit": "2d0dd6e92ffc609ba1b30e27e3e66400cd73c713",
+  "notes": "Tweedie PROC GENMOD + PLM scoring; script unmodified; mock training/testing tables in autoexec."
+}

@@ -1,0 +1,172 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's KATE library */
+4          libname KATE ".";
+NOTE: Library KATE assigned path=..
+5          /* small deterministic KATE.INSURANCE table (same columns as the merged freq+sev data) */
+6          data KATE.Insurance;
+7            length Brand $26 Gas $7 Region $18 Power $2;
+8            do PolicyID = 1 to 100;
+9              ClaimNb = (mod(PolicyID, 4) = 0) + (mod(PolicyID, 19) = 0);
+10             Exposure = 0.25 + mod(PolicyID * 7, 75) / 100;
+11             Power = substr("defgh", mod(PolicyID, 5) + 1, 1);
+12             CarAge = mod(PolicyID * 3, 12) + 1;
+13             DriverAge = 20 + 8 * mod(PolicyID * 3, 8);
+14             Brand = scan("Renault, Nissan or Citroen|Volkswagen, Audi, Skoda or Seat|Opel, General Motors or Ford|Fiat|Japanese (except Nissan) or Korean", mod(PolicyID * 3, 5) + 1, "|");
+15             if mod(PolicyID, 3) = 0 then Gas = "Diesel"; else Gas = "Regular";
+16             Region = scan("Centre|Ile-de-France|Bretagne|Pays-de-la-Loire", mod(PolicyID, 4) + 1, "|");
+17             Density = 50 + 400 * mod(PolicyID, 6);
+18             if ClaimNb > 0 then Severity = 500 + mod(PolicyID * 131, 4000); else Severity = 0;
+19             output;
+20           end;
+21         run;
+NOTE: DATA KATE.INSURANCE
+
+
+NOTE: The data set KATE.INSURANCE has 100 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         /* stand-in for KATE.INS_TOTAL: KATE.INSURANCE plus the age-band columns */
+23         data KATE.Ins_Total;
+24           set KATE.Insurance;
+25           length Age_group $15 CarAge_group $15;
+26           if DriverAge <= 20 then Age_group = "< 20";
+27           else if DriverAge <= 30 then Age_group = "21-30";
+28           else if DriverAge <= 40 then Age_group = "31-40";
+29           else if DriverAge <= 50 then Age_group = "41-50";
+30           else if DriverAge <= 60 then Age_group = "51-60";
+31           else if DriverAge <= 70 then Age_group = "61-70";
+32           else Age_group = "70 > ";
+33           if CarAge <= 5 then CarAge_group = "0-5";
+34           else if CarAge <= 10 then CarAge_group = "6-10";
+35           else if CarAge <= 15 then CarAge_group = "11-15";
+36           else if CarAge <= 20 then CarAge_group = "16-20";
+37           else if CarAge <= 25 then CarAge_group = "21-25";
+38           else CarAge_group = "25 > ";
+39         run;
+NOTE: DATA KATE.INS_TOTAL
+
+
+NOTE: There were 100 observations read from the data set KATE.INSURANCE.
+NOTE: The data set KATE.INS_TOTAL has 100 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         data Kate.Ins;
+42         set  Kate.Ins_Total;
+43         if ClaimNb = 0 then Status= 'NoClaims';
+44         else Status= 'Claim';
+45         run;
+NOTE: DATA KATE.INS
+
+
+NOTE: There were 100 observations read from the data set KATE.INS_TOTAL.
+NOTE: The data set KATE.INS has 100 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         proc means data=Kate.Ins n nmiss min Q1 median Q3 max range qrange mean clm std cv maxdec=2;
+47         class Status;
+48         var Density;
+49         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+50         /* *As you can see the mean of Density for people without any imsurance claims is 2061.83 and the mean of
+51         Density for people having  imsurance claims is 1982.19,
+52         so there is less than a 100 units difference between mean of these two groups, but the question is wheather
+53         those 79.64 units is significan or not?;
+54
+55           *since Density is continuous variable and  Status is categorical varible with only two levels we
+56           should run t-test if all assumption are met;
+57         */
+58         proc univariate data=Kate.Ins normal plot;
+59         var Density;
+60         class Status;
+61         run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_plots_density_claim.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_density_noclaims.svg
+62         * we have some Extreme outliers!! need to treat them before running ttest
+63
+64         title '5 Number Summary';
+65         proc means data=Kate.Ins min max median q1 q3;
+66         var Density ;
+67         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+68
+69         PROC SQL;
+70         CREATE TABLE kate.outl AS
+71         SELECT *
+72         FROM Kate.Ins
+73         where Density > 1400
+74         ;
+75         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table KATE.OUTL created.
+NOTE: PROC SQL statement used.
+76
+77         *we have a lot of outliers that going to affect our test, i can not delete them since those outliers are not wrong data
+78         they represent the whole region in france so i cannot run any parametric tests;
+79
+80         *there are several available options:
+81
+82         Performing a nonparametric The Mann-Whitney U test is the most popular alternative.  This test is considered robust
+83         to violations of normality and outliers.  The Wilcoxon signed-rank performs a similar comparison to that of a paired
+84         samples t-test only on ranks.  This is the most well-known alternative.;
+85
+86         proc glm data =Kate.Ins PLOTS(MAXPOINTS= NONE);
+87         class Status;
+88         model Density = Status ; *in proc glm in model statement continuous varible is
+89         located on the left sideof equation and categorical variable is located on the right side of equal sign;
+90         means Status / hovtest= levene (type =abs) welch;
+91         run;
+92
+93         /*perform Mann Whitney U test*/
+94         proc npar1way data=Kate.Ins wilcoxon;
+NOTE: PROC GLM data=KATE.INS
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+95             class Status;
+96             var Density;
+97         run;
+NOTE: PROC NPAR1WAY data=KATE.INS
+
+98
+99         *since p-value of Mann Whitney U test is less than 5% I can reject null hypothese and get coclusion that
+100        thoes two groups don't have equal variance so
+101        Satterthwaite (also known as Welch�s) t-test is appropriate;
+102
+103
+104
+105        *since p-value of Welch's ANOVA for Density is less than 5% we can reject null hypothese and conclude that
+106        there is statistically difference between mean of Density for people who have had insurance claimes  and people
+107        who didn't at 5% significant level;
+108
+109        * you can run proc t-test as well to get same conclusion;
+110
+111        proc ttest data=Kate.Ins;
+112        var Density;
+113        class Status;
+114        run;
+NOTE: PROC TTEST data=KATE.INS
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+115        *since P-value of Satterthwaite (also known as Welch�s) is less than 5% we can reject null hypotheses and get conclusion that:
+116        There is association between Density and Status;
+117
+118
+119        /*ClaimNB and Density
+120
+121        cont vs cont*/
+122
+NOTE: ODS plot written: ./ods_output/glm_boxplot.svg
+NOTE: ODS plot written: ./ods_output/glm_boxplot1.svg

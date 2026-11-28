@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-11-28T14:05:40.282561Z",
+  "_captured_run_id": "r_2ca809958db3460c9d5afab38228b12c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAINING has 80 observations and 9 variables.",
+    "NOTE: The data set WORK.TESTING has 20 observations and 9 variables.",
+    "NOTE: PROC GENMOD data=WORK.TRAINING",
+    "NOTE: PROC GENMOD ODS Graphics generated.",
+    "NOTE: PROC GENMOD: item store model_freq written."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

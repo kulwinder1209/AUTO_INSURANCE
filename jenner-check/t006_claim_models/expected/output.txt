@@ -1,0 +1,381 @@
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     1
+
+                                           Pure                     Claim
+                                  Obs     Claim        Frequency      Nb     Exposure
+
+                                    1       0.00               0      0        0.32
+                                    2       0.00               0      0        0.39
+                                    3       0.00               0      0        0.46
+                                    4    1932.08               2      1        0.53
+                                    5       0.00               0      0        0.60
+                                    6       0.00               0      0        0.67
+                                    7       0.00               0      0        0.74
+                                    8    1911.11               1      1        0.81
+                                    9       0.00               0      0        0.88
+                                   10       0.00               0      0        0.95
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     2
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                           Input Data Set         INS       
+                                           Random Number Seed     1357924   
+                                           Sampling Rate          0.8       
+                                           Selection Probability  0.8       
+                                           Sampling Weight        1.25      
+                                           Output Data Set        MODEL_DATA
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                           Selected    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           0                  20     20.00           20        20.00
+                           1                  80     80.00          100       100.00
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     4
+
+                                                                                          C
+                                                                                          a
+                                                                                          r
+                                                                       D             A    A               F       P
+    S                                                           E      r        S    g    g               r       u
+    e                                                       C   x      i   D    e    e    e               e       r
+    l                                           R           l   p   C  v   e    v    _    _      S        q       e
+    e             B                             e         P a   o   a  e   n    e    g    g      t        u       C
+    c             r                             g         o i   s   r  r   s    r    r    r      a        e       l
+  O t             a                 G           i         w m   u   A  A   i    i    o    o      t        n       a
+  b e             n                 a           o         e N   r   g  g   t    t    u    u      u        c       i
+  s d             d                 s           n         r b   e   e  e   y    y    p    p      s        y       m
+
+  1 1 Fiat                       Regular Ile-de-France    e 0 0.32  4 44  450    0 41-50 0-5  NoClaims 0.00000    0.00
+  2 0 Volkswagen, Audi, Skoda or Regular Bretagne         f 0 0.39  7 68  850    0 61-70 6-10 NoClaims 0.00000    0.00
+  3 1 Japanese (except Nissan) o Diesel  Pays-de-la-Loire g 0 0.46 10 28 1250    0 21-30 6-10 NoClaims 0.00000    0.00
+  4 1 Opel, General Motors or Fo Regular Centre           h 1 0.53  1 52 1650 1024 51-60 0-5  Claim    1.88679 1932.08
+  5 1 Renault, Nissan or Citroen Regular Ile-de-France    d 0 0.60  4 76 2050    0 70 >  0-5  NoClaims 0.00000    0.00
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TRAINING          Observations          80
+                          Member Type          DATA                   Variables             16
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 14:06:02    Deleted Observations  0
+                          Last Modified        11/28/2026 14:06:02    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_71c4224d00d84c36af64baec30a9c00d/work/8cd8db7c-decc-4e7b-9c97-9c93d9e7fa45/training.parquet
+Inode Number       908778
+Access Permission  rw-r--r--
+File Size (bytes)  13384
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                           12    Age_group       Char     15
+                                            2    Brand           Char     26
+                                            8    CarAge          Num       8
+                                           13    CarAge_group    Char     15
+                                            6    ClaimNb         Num       8
+                                           10    Density         Num       8
+                                            9    DriverAge       Num       8
+                                            7    Exposure        Num       8
+                                           15    Frequency       Num       8
+                                            3    Gas             Char      7
+                                            5    Power           Char      2
+                                           16    PureClaim       Num       8
+                                            4    Region          Char     18
+                                            1    Selected        Num       8
+                                           11    Severity        Num       8
+                                           14    Status          Char      8
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TESTING           Observations          20
+                          Member Type          DATA                   Variables             16
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 14:06:02    Deleted Observations  0
+                          Last Modified        11/28/2026 14:06:02    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_71c4224d00d84c36af64baec30a9c00d/work/8cd8db7c-decc-4e7b-9c97-9c93d9e7fa45/testing.parquet
+Inode Number       908780
+Access Permission  rw-r--r--
+File Size (bytes)  12128
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                           12    Age_group       Char     15
+                                            2    Brand           Char     26
+                                            8    CarAge          Num       8
+                                           13    CarAge_group    Char     15
+                                            6    ClaimNb         Num       8
+                                           10    Density         Num       8
+                                            9    DriverAge       Num       8
+                                            7    Exposure        Num       8
+                                           15    Frequency       Num       8
+                                            3    Gas             Char      7
+                                            5    Power           Char      2
+                                           16    PureClaim       Num       8
+                                            4    Region          Char     18
+                                            1    Selected        Num       8
+                                           11    Severity        Num       8
+                                           14    Status          Char      8
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     7
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information      
+
+                                              Item                   Value
+                                              -----------------  ---------
+                                              Response Variable  Frequency
+                                              Distribution         Poisson
+                                              Link Function            Log
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                Class Level Information                                                 
+
+Class        Levels  Values                                                                                             
+---------  --------  ---------------------------------------------------------------------------------------------------
+Power             5  d e f g h                                                                                          
+CarAge            4  1 4 7 10                                                                                           
+DriverAge         8  20 28 36 44 52 60 68 76                                                                            
+Brand             5  Fiat Japanese (except Nissan) o Opel, General Motors or Fo Renault, Nissan or Citroen Volkswagen,  
+                     Audi, Skoda or                                                                                     
+Gas               2  Diesel Regular                                                                                     
+Region            4  Bretagne Centre Ile-de-France Pays-de-la-Loire                                                     
+Density           6  50 450 850 1250 1650 2050                                                                          
+
+
+
+
+
+
+
+
+
+
+
+
+                                          Analysis Of Maximum Likelihood Parameter Estimates                                           
+
+                                                                             Wald 95% Confidence Limits
+Parameter                                    DF  Estimate  Standard Error            Lower           Upper  Wald Chi-Square  Pr > ChiSq
+---------  --------------------------  --------  --------  --------------  ---------------  --------------  ---------------  ----------
+Intercept                                     1   -1.7948          1.3609          -4.4622          0.8726             1.74      0.1872
+Power      d                                  1   -0.0283          0.6024          -1.2090          1.1524             0.00      0.9625
+Power      e                                  1   -0.4374          0.8326          -2.0692          1.1944             0.28      0.5993
+Power      f                                  1   -0.1939          0.6335          -1.4355          1.0477             0.09      0.7595
+Power      g                                  1    0.0180          0.6003          -1.1584          1.1945             0.00      0.9760
+Power      h                                  0    0.0000          0.0000           0.0000          0.0000                .           .
+CarAge     1                                  1    2.2565          1.3520          -0.3934          4.9064             2.79      0.0951
+CarAge     4                                  1  -35.8323   85623146.7143  -167818319.6353  167818247.9707             0.00      1.0000
+CarAge     7                                  1  -36.2532   80123651.1918  -157039506.8990  157039434.3926             0.00      1.0000
+CarAge     10                                 0    0.0000          0.0000           0.0000          0.0000                .           .
+DriverAge  20                                 1   -0.0698          0.4422          -0.9365          0.7968             0.02      0.8745
+DriverAge  28                                 1    0.4683          1.4334          -2.3412          3.2777             0.11      0.7439
+DriverAge  36                                 1   36.5995   80123651.1918  -157039434.0464  157039507.2453             0.00      1.0000
+DriverAge  44                                 1   35.9972   85623146.7143  -167818247.8058  167818319.8002             0.00      1.0000
+DriverAge  52                                 0    0.0000          0.0000           0.0000          0.0000                .           .
+DriverAge  60                                 0    0.0000          0.0000           0.0000          0.0000                .           .
+DriverAge  68                                 0    0.0000          0.0000           0.0000          0.0000                .           .
+DriverAge  76                                 0    0.0000          0.0000           0.0000          0.0000                .           .
+Brand      Fiat                               0    0.0000          0.0000           0.0000          0.0000                .           .
+Brand      Japanese (except Nissan) o         0    0.0000          0.0000           0.0000          0.0000                .           .
+Brand      Opel, General Motors or Fo         0    0.0000          0.0000           0.0000          0.0000                .           .
+Brand      Renault, Nissan or Citroen         0    0.0000          0.0000           0.0000          0.0000                .           .
+Brand      Volkswagen, Audi, Skoda or         0    0.0000          0.0000           0.0000          0.0000                .           .
+Gas        Diesel                             1   -0.0711          1.4309          -2.8755          2.7334             0.00      0.9604
+Gas        Regular                            0    0.0000          0.0000           0.0000          0.0000                .           .
+Region     Bretagne                           0    0.0000          0.0000           0.0000          0.0000                .           .
+Region     Centre                             0    0.0000          0.0000           0.0000          0.0000                .           .
+Region     Ile-de-France                      0    0.0000          0.0000           0.0000          0.0000                .           .
+Region     Pays-de-la-Loire                   0    0.0000          0.0000           0.0000          0.0000                .           .
+Density    50                                 1    0.1156          1.5280          -2.8792          3.1103             0.01      0.9397
+Density    450                                1   -0.2814          1.4291          -3.0823          2.5195             0.04      0.8439
+Density    850                                1    0.0777          0.5232          -0.9477          1.1031             0.02      0.8820
+Density    1250                               0    0.0000          0.0000           0.0000          0.0000                .           .
+Density    1650                               0    0.0000          0.0000           0.0000          0.0000                .           .
+Density    2050                               0    0.0000          0.0000           0.0000          0.0000                .           .
+Scale                                         0    1.0000          0.0000           1.0000          1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        64   18.1904    0.2842
+                                 Scaled Deviance                 64   18.1904    0.2842
+                                 Pearson Chi-Square              64   30.4937    0.4765
+                                 Scaled Pearson X2               64   30.4937    0.4765
+                                 Log Likelihood                      -23.5722          
+                                 Full Log Likelihood                 -28.7472          
+                                 AIC (smaller is better)              89.4944          
+                                 AICC (smaller is better)             98.1293          
+                                 BIC (smaller is better)             127.6068          
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     8
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.MODEL_FREQ_P
+
+  Source Distribution: poisson
+
+  Created By:          PROC GENMOD
+  Class Variables:     Power CarAge DriverAge Brand Gas Region Density
+  Model Effects:       Intercept Power CarAge DriverAge Brand Gas Region Density
+
+
+               Class Level Information
+
+  Class                Levels    Values
+  Power                     5    d e f g h
+  CarAge                    4    1 4 7 10
+  Gas                       2    Diesel Regular
+
+                                                   The Jenner System             14:06 Saturday, November 28, 2026     9
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information     
+
+                                              Item                  Value
+                                              -----------------  --------
+                                              Response Variable   ClaimNb
+                                              Distribution        Poisson
+                                              Link Function           Log
+                                              Offset Variable    EXPOSURE
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                Class Level Information                                                 
+
+Class        Levels  Values                                                                                             
+---------  --------  ---------------------------------------------------------------------------------------------------
+Power             5  d e f g h                                                                                          
+CarAge            4  1 4 7 10                                                                                           
+DriverAge         8  20 28 36 44 52 60 68 76                                                                            
+Brand             5  Fiat Japanese (except Nissan) o Opel, General Motors or Fo Renault, Nissan or Citroen Volkswagen,  
+                     Audi, Skoda or                                                                                     
+Gas               2  Diesel Regular                                                                                     
+Region            4  Bretagne Centre Ile-de-France Pays-de-la-Loire                                                     
+Density           6  50 450 850 1250 1650 2050                                                                          
+
+
+
+
+
+
+
+
+
+
+
+
+                                        Analysis Of Maximum Likelihood Parameter Estimates                                        
+
+                                                                           Wald 95% Confidence Limits
+Parameter                                    DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+---------  --------------------------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+Intercept                                     1   -2.9576          1.3602       -5.6234       -0.2917             4.73      0.0297
+Power      d                                  1    0.0163          0.5964       -1.1525        1.1851             0.00      0.9782
+Power      e                                  1   -0.4475          0.8335       -2.0812        1.1861             0.29      0.5913
+Power      f                                  1   -0.1101          0.6280       -1.3410        1.1207             0.03      0.8608
+Power      g                                  1    0.0180          0.5963       -1.1507        1.1866             0.00      0.9760
+Power      h                                  0    0.0000          0.0000        0.0000        0.0000                .           .
+CarAge     1                                  1    2.3020          1.3532       -0.3502        4.9541             2.89      0.0889
+CarAge     4                                  1  -35.8163          1.4244      -38.6081      -33.0244           632.23      <.0001
+CarAge     7                                  1  -38.6599          1.6794      -41.9515      -35.3683           529.90      <.0001
+CarAge     10                                 0    0.0000          0.0000        0.0000        0.0000                .           .
+DriverAge  20                                 1   -0.0469          0.4425       -0.9142        0.8203             0.01      0.9155
+DriverAge  28                                 1    0.4406          1.4360       -2.3739        3.2551             0.09      0.7590
+DriverAge  36                                 1   39.0395          0.0000       39.0395       39.0395                .           .
+DriverAge  44                                 1   35.9399          0.0000       35.9399       35.9399                .           .
+DriverAge  52                                 0    0.0000          0.0000        0.0000        0.0000                .           .
+DriverAge  60                                 0    0.0000          0.0000        0.0000        0.0000                .           .
+DriverAge  68                                 0    0.0000          0.0000        0.0000        0.0000                .           .
+DriverAge  76                                 0    0.0000          0.0000        0.0000        0.0000                .           .
+Brand      Fiat                               0    0.0000          0.0000        0.0000        0.0000                .           .
+Brand      Japanese (except Nissan) o         0    0.0000          0.0000        0.0000        0.0000                .           .
+Brand      Opel, General Motors or Fo         0    0.0000          0.0000        0.0000        0.0000                .           .
+Brand      Renault, Nissan or Citroen         0    0.0000          0.0000        0.0000        0.0000                .           .
+Brand      Volkswagen, Audi, Skoda or         0    0.0000          0.0000        0.0000        0.0000                .           .
+Gas        Diesel                             1   -0.0257          1.4319       -2.8323        2.7808             0.00      0.9857
+Gas        Regular                            0    0.0000          0.0000        0.0000        0.0000                .           .
+Region     Bretagne                           0    0.0000          0.0000        0.0000        0.0000                .           .
+Region     Centre                             0    0.0000          0.0000        0.0000        0.0000                .           .
+Region     Ile-de-France                      0    0.0000          0.0000        0.0000        0.0000                .           .
+Region     Pays-de-la-Loire                   0    0.0000          0.0000        0.0000        0.0000                .           .
+Density    50                                 1    0.0671          1.5291       -2.9299        3.0640             0.00      0.9650
+Density    450                                1   -0.2791          1.4274       -3.0767        2.5186             0.04      0.8450
+Density    850                                1    0.0558          0.5188       -0.9611        1.0727             0.01      0.9143
+Density    1250                               0    0.0000          0.0000        0.0000        0.0000                .           .
+Density    1650                               0    0.0000          0.0000        0.0000        0.0000                .           .
+Density    2050                               0    0.0000          0.0000        0.0000        0.0000                .           .
+Scale                                         0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        64   17.7863    0.2779
+                                 Scaled Deviance                 64   17.7863    0.2779
+                                 Pearson Chi-Square              64   30.3188    0.4737
+                                 Scaled Pearson X2               64   30.3188    0.4737
+                                 Log Likelihood                      -33.8931          
+                                 Full Log Likelihood                 -33.8931          
+                                 AIC (smaller is better)              99.7863          
+                                 AICC (smaller is better)            108.4212          
+                                 BIC (smaller is better)             137.8987          
+                                                   The Jenner System             14:06 Saturday, November 28, 2026    10
+
+
+                                                   The PLM Procedure
+
+  Restored Item Store: WORK.MODEL_FREQ_P2
+
+  Source Distribution: poisson
+
+  Created By:          PROC GENMOD
+  Class Variables:     Power CarAge DriverAge Brand Gas Region Density
+  Model Effects:       Intercept Power CarAge DriverAge Brand Gas Region Density
+
+
+               Class Level Information
+
+  Class                Levels    Values
+  Power                     5    d e f g h
+  CarAge                    4    1 4 7 10
+  Gas                       2    Diesel Regular
+

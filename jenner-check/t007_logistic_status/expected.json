@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-11-28T14:06:12.289964Z",
+  "_captured_run_id": "r_ddf9a94544414a34ae0e46c7c5442611",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set KATE.INSURANCE has 100 observations and 11 variables.",
+    "NOTE: The data set KATE.INS_TOTAL has 100 observations and 13 variables.",
+    "NOTE: The data set KATE.INS has 100 observations and 14 variables.",
+    "NOTE: The data set KATE.INS1 has 100 observations and 16 variables.",
+    "NOTE: The data set KATE.INS has 100 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

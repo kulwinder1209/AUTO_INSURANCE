@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_treatment",
+  "source_file": "Data_treatment.sas",
+  "source_blob_sha": "e5e086b07689490aa916fff7318c7939767b1fd5",
+  "source_commit": "2d0dd6e92ffc609ba1b30e27e3e66400cd73c713",
+  "notes": "Missing-value treatment pipeline (PROC MEANS, TRANSPOSE, SQL, generated DATA step code); script is the author's file with the two D:\\ LIBNAME lines supplied by autoexec; 20 mock customer rows."
+}

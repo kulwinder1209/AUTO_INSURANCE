@@ -1,0 +1,298 @@
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     1
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : Density
+
+               N
+   Status    Obs    N  N Miss       Minimum  Lower Quartile        Median  Upper Quartile       Maximum         Range
+   ------------------------------------------------------------------------------------------------------------------
+   Claim      29   29       0         50.00           50.00        850.00         1650.00       2050.00       2000.00
+
+   NoClaims   71   71       0         50.00          450.00       1250.00         1650.00       2050.00       2000.00
+   ------------------------------------------------------------------------------------------------------------------
+
+                                                     Lower 95%     Upper 95%
+          Status    Quartile Range          Mean   CL for Mean   CL for Mean       Std Dev  Coeff of Variation
+          ----------------------------------------------------------------------------------------------------
+          Claim            1600.00        918.97        664.79       1173.14        668.21               72.71
+
+          NoClaims         1200.00       1103.52        942.50       1264.55        680.30               61.65
+          ----------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     2
+
+                        Status=Claim
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  Density
+
+                                                        Moments
+
+                            N                          29    Sum Weights                 29
+                            Mean               918.965517    Sum Observations         26650
+                            Std Deviation      668.208398    Variance            446502.463
+                            Skewness             -0.04579    Kurtosis            -1.3903249
+                            Uncorrected SS       36992500    Corrected SS          12502069
+                            Coeff Variation     72.713109    Std Error Mean      124.083184
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     918.9655     Std Deviation          668.20840
+                                 Median   850.0000     Variance                  446502
+                                 Mode     850.0000     Range                       2000
+                                                       Interquartile Range         1600
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 9.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  7.406044    Pr > |t|    <.0001
+                                    Sign           M      14.5    Pr >= |M|   <.0001
+                                    Signed Rank    S     217.5    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.853658    Pr < W       0.0009
+                              Kolmogorov-Smirnov    D     0.207855    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.240612    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  1.671811    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        2050
+                                                99%             2050
+                                                95%             1650
+                                                90%             1650
+                                                75% Q3          1650
+                                                50% Median       850
+                                                25% Q1            50
+                                                10%               50
+                                                5%                50
+                                                1%                50
+                                                0% Min            50
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               50        28      1650        19
+                                               50        24      1650        22
+                                               50        21      1650        25
+                                               50        18      1650        29
+                                               50        14      2050        27
+
+
+                        Status=NoClaims
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  Density
+
+                                                        Moments
+
+                            N                          71    Sum Weights                 71
+                            Mean               1103.52113    Sum Observations         78350
+                            Std Deviation      680.300561    Variance            462808.853
+                            Skewness           0.00576154    Kurtosis            -1.2752854
+                            Uncorrected SS      118857500    Corrected SS        32396619.7
+                            Coeff Variation    61.6481682    Std Error Mean      80.7368228
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1103.521     Std Deviation          680.30056
+                                 Median   1250.000     Variance                  462809
+                                 Mode      450.000     Range                       2000
+                                                       Interquartile Range         1200
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 16.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  13.66813    Pr > |t|    <.0001
+                                    Sign           M      35.5    Pr >= |M|   <.0001
+                                    Signed Rank    S      1278    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.899306    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.169661    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.322998    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  2.288149    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        2050
+                                                99%             2050
+                                                95%             2050
+                                                90%             2050
+                                                75% Q3          1650
+                                                50% Median      1250
+                                                25% Q1           450
+                                                10%               50
+                                                5%                50
+                                                1%                50
+                                                0% Min            50
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               50        65      2050        46
+                                               50        56      2050        51
+                                               50        47      2050        55
+                                               50        39      2050        60
+                                               50        30      2050        64
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     3
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : Density
+
+                         Minimum         Maximum          Median    Lower Quartile    Upper Quartile
+                    --------------------------------------------------------------------------------
+                      50.0000000    2050.0000000    1050.0000000       450.0000000      1650.0000000
+                    --------------------------------------------------------------------------------
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     4
+
+                                                   The GLM Procedure
+                                                Class Level Information      
+
+                                           Class       Levels  Values        
+                                           --------  --------  --------------
+                                           Status           2  Claim NoClaims
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                              Dependent Variable: Density                        
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   1       701311.32    701311.32      1.53    0.2190
+                       Error                  98     44898688.68    458149.88                    
+                       Corrected Total        99     45600000.00                                 
+
+                                      R-Square  Coeff Var  Root MSE  Density Mean
+                                      --------  ---------  --------  ------------
+                                      0.015380   64.46359  676.8677      1050.000
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Status           1  701311.3162  701311.3162      1.53    0.2190
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Status           1  701311.3162  701311.3162      1.53    0.2190
+
+                                               Means for Effect: Status         
+
+                                       Level           Mean    Std Dev         N
+                                       --------  ----------  ---------  --------
+                                       Claim      918.96552  668.20840        29
+                                       NoClaims  1103.52113  680.30056        71
+
+                                       Levene's Test for Homogeneity of Variance
+
+                                       Statistic    Pr > F
+                                       ---------  --------
+                                          0.2119    0.6463
+
+                                               Welch's ANOVA for Density       
+
+                                         Source          DF   F Value    Pr > F
+                                         --------  --------  --------  --------
+                                         Status      1.0000      1.55    0.2180
+                                         Error      52.9323                    
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     5
+
+                                                 The NPAR1WAY Procedure
+                                    Wilcoxon Scores (Rank Sums) for Variable Density                 
+                                             Classified by Variable Status                           
+
+                   Status           N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+                   --------  --------  -------------  -----------------  ----------------  ----------
+                   NoClaims        71      3743.5000          3585.5000          129.8040     52.7254
+                   Claim           29      1306.5000          1464.5000          129.8040     45.0517
+
+                                           Average scores were used for ties.
+
+                                               Wilcoxon Two-Sample Test           
+
+                                     Statistic                               Value
+                                     ----------------------------------  ---------
+                                     Statistic (S)                       1306.5000
+                                     Z                                     -1.2134
+                                     One-Sided Pr < Z                       0.1125
+                                     Two-Sided Pr > |Z|                     0.2250
+                                     t Approximation One-Sided Pr < Z       0.1139
+                                     t Approximation Two-Sided Pr > |Z|     0.2279
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         1.4816
+                                               DF                      1
+                                               Pr > Chi-Square    0.2235
+
+                                                   The Jenner System             14:05 Saturday, November 28, 2026     6
+
+                                                  The TTEST Procedure
+                                                   Variable:  Density
+
+                 Status      Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Claim                            29     919.0     668.2     124.1   50.0000    2050.0
+                 NoClaims                         71    1103.5     680.3   80.7368   50.0000    2050.0
+                 Diff (1-2)  Pooled                     -184.6     676.9     149.2                    
+                 Diff (1-2)  Satterthwaite              -184.6               148.0                    
+
+                                                         95% CL Mean                  95% CL Std Dev
+                 Status      Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Claim                         919.0     664.8    1173.1     668.2     530.3     903.7
+                 NoClaims                     1103.5     942.5    1264.5     680.3     583.9     815.1
+                 Diff (1-2)  Pooled           -184.6    -480.6     111.5     676.9     593.9     786.9
+                 Diff (1-2)  Satterthwaite    -184.6    -481.5     112.4                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            98     -1.24    0.2190
+                                 Satterthwaite  Unequal      52.932     -1.25    0.2180
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        70        28      1.04    0.9464
+
