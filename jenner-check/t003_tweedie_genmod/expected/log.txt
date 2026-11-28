@@ -1,0 +1,106 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* small TRAINING / TESTING tables (seeded) with the columns the model reads */
+4          data training testing;
+5            length Brand $1 Gas $7 Region $9;
+6            call streaminit(2468);
+7            do i = 1 to 100;
+8              Power = 4 + floor(rand("uniform") * 4);
+9              Car_Age = floor(rand("uniform") * 3);
+10             Driver_age = floor(rand("uniform") * 3);
+11             Brand = substr("ABC", 1 + floor(rand("uniform") * 3), 1);
+12             if rand("uniform") < 0.5 then Gas = "Diesel"; else Gas = "Regular";
+13             Region = scan("Centre|Bretagne|Paris", 1 + floor(rand("uniform") * 3), "|");
+14             Dens = floor(rand("uniform") * 3);
+15             exposure = 0.3 + rand("uniform") * 0.7;
+16             if rand("uniform") < 0.6 then severity = 0; else severity = round(300 + rand("uniform") * 2500 + 80 * Car_Age);
+17             if mod(i, 5) = 0 then output testing; else output training;
+18           end;
+19           drop i;
+20         run;
+NOTE: DATA WORK.TRAINING WORK.TESTING
+
+NOTE: Multi-output DATA step splits stream into: training testing
+
+NOTE: The data set WORK.TRAINING has 80 observations and 9 variables.
+NOTE: The data set WORK.TESTING has 20 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21
+22
+23         /*
+24
+25         genmod
+26
+27         The following model is for tweedie. It's necessary to change response and distribution when you predict claims - do not forget normalization as
+28         discussed in previous project sessions.
+29
+30         */
+31         proc genmod data = training plots = ALL;
+32         	class Power Car_Age Driver_age Brand Gas Region Dens;
+33         	model severity = Power Car_Age Driver_age Brand Gas Region Dens /
+34         	dist = tweedie
+35         	link = log
+36         	offset = exposure;
+37         ODS OUTPUT PARAMETERESTIMATES= parameters2 MODELFIT = MODELFIT2 ;
+38         output out = train_out resdev = dev_res pred = prediction;
+39         store model_freq;
+40         RUN;
+NOTE: PROC GENMOD data=WORK.TRAINING
+
+NOTE: Algorithm converged.
+NOTE: ODS plot written: ./ods_output/genmod_predictedbyobservation.svg
+NOTE: ODS plot written: ./ods_output/genmod_pearsonresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_pearsonresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_devianceresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_devianceresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_likeresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_likeresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_rawresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_rawresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_stdpearsonresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_stdpearsonresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_stddevianceresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_stddevianceresidbyxbeta.svg
+NOTE: ODS plot written: ./ods_output/genmod_cooksdplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_leverageplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_dfbetaplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_dfbetaplot1.svg
+NOTE: ODS plot written: ./ods_output/genmod_stddfbetaplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_stddfbetaplot1.svg
+NOTE: PROC GENMOD ODS Graphics generated.
+NOTE: OUTPUT dataset 'WORK.TRAIN_OUT' created with 80 observations.
+NOTE: PROC GENMOD: item store model_freq written.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (2 destination(s))
+41
+42
+43         * prediction v.s. actual - checking bias;
+44         proc summary data = train_out nway missing;
+45         	var severity prediction;
+46         	output out = bias_check_tweedie sum=;
+47         quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.BIAS_CHECK_TWEEDIE has 1 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+48
+49
+50         proc plm restore= model_freq;
+51            score data= testing out= testout predicted / ilink;
+52         run;
+NOTE: PROC PLM restore=WORK.MODEL_FREQ
+
+NOTE: PROC PLM: loaded 5 fit statistic(s) from item store.
+NOTE: PROC PLM statement used.
+53
+54
+55         * prediction v.s. actual - checking bias on test data;
+56         proc summary data = testout nway missing;
+57         	var severity predicted;
+58         	output out = bias_check_testout sum=;
+59         quit;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.BIAS_CHECK_TESTOUT has 1 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+60

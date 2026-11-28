@@ -1,0 +1,737 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's D:\PROJECTS\DATA library */
+4          libname DIR ".";
+NOTE: Library DIR assigned path=..
+5          /* small deterministic SAMPLE_SPEND table: 6 customers x 10 purchases */
+6          data DIR.SAMPLE_SPEND;
+7            length SPEND_TYPE $1;
+8            do ID = 1 to 6;
+9              do k = 1 to 10;
+10               SPEND_DAY = 365 - k*34 + ID;
+11               SPEND_TYPE = substr("GSO", mod(ID + k, 3) + 1, 1);
+12               SPEND = 10 + mod(ID * k * 7, 50);
+13               output;
+14             end;
+15           end;
+16           drop k;
+17         run;
+NOTE: DATA DIR.SAMPLE_SPEND
+
+
+NOTE: The data set DIR.SAMPLE_SPEND has 60 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19
+20
+21         /**********************************************************************************************************************************************/
+22         /***************************FEATURE ENGINEERING************************************************************************************************/
+23         /*
+24         AGGREGATE CUSTOMER DATA - SPEND, COUPON, SERVICE TO CUSTOMER LEVEL IN WHICH 5 DIFFERENT PERIODS OF TIME: 1 MONTH, 2 MONTHS, 3 MONTHS, 6 MONTHS
+25         AND THE WHOLE YEAR ARE APPLIED WITH STATISTICS: MEAN, MAX, MIN, STANDARD DEVIATION, COUNT.
+26         FOR SPEND, 3 DIFFERENT PRODUCT TYPES (G, O, AND S) AND ALL PRODUCTS ARE APPLIED.
+27         FOR COUPON AND SERVICE, IN ADDITION TO 5 DIFFERENT PERIODS OF TIME, THE WHOLE SPAN OF COUPON OR SERVICE IS ALSO APPLIED.
+28         FOR ALL SPEND, COUPON AND SERVICE FEATURE ENGINEERING, LOG TRANSFORMATION IS APPLIED.
+29         */
+30         /**********************************************************************************************************************************************/
+31
+32         /*SUMMARIZE STATISTICS ON DIFFERENT LENGTHS OF TIME FOR ALL PRODUCTS AND APPLY LOG TRANSFORMATION*/
+33         %MACRO FEATURE_ENG_SPEND1(D);
+34         %LET TIME=(30, 60, 90, 180, 365);
+35         	%DO J=1 %TO 5;
+36         		%LET TM=%SCAN(&TIME.,&J.);
+37         			PROC SQL;
+38         				CREATE TABLE DIR.X1 AS
+39         				SELECT ID, &D._DAY, &D._TYPE, &D., MAX(&D._DAY)-&TM. AS DAY_&TM. FROM DIR.SAMPLE_&D.
+40         				GROUP BY ID;
+41
+42         				CREATE TABLE DIR.&D._&TM._ALL AS
+43         				SELECT ID,
+44         				LOG(MIN(&D.)) AS &D._&TM._ALL_MIN_LOG,
+45         				LOG(MAX(&D.)) AS &D._&TM._ALL_MAX_LOG,
+46         				LOG(STD(&D.)) AS &D._&TM._ALL_STD_LOG,
+47         				LOG(MEAN(&D.)) AS &D._&TM._ALL_AVG_LOG,
+48         				LOG(COUNT(&D.)) AS &D._&TM._ALL_CNT_LOG
+49         				FROM DIR.X1
+50         				WHERE &D._DAY>DAY_&TM.
+51         				GROUP BY ID;
+52         			QUIT;
+53
+54         			PROC DATASETS LIB=DIR;
+55         				 DELETE X1;
+56         				 QUIT;
+57         			RUN;
+58         	%END;
+59         %MEND;
+60
+61         %FEATURE_ENG_SPEND1(SPEND);
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_30_ALL created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_30_ALL                     DATA
+       3    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_60_ALL created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_30_ALL                     DATA
+       3    SPEND_60_ALL                     DATA
+       4    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_90_ALL created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_30_ALL                     DATA
+       3    SPEND_60_ALL                     DATA
+       4    SPEND_90_ALL                     DATA
+       5    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_180_ALL created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_60_ALL                     DATA
+       5    SPEND_90_ALL                     DATA
+       6    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_365_ALL created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_365_ALL                    DATA
+       5    SPEND_60_ALL                     DATA
+       6    SPEND_90_ALL                     DATA
+       7    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+62
+63         /*SUMMARIZE STATISTICS ON DIFFERENT LENGTHS OF TIME FOR 3 DIFFERENT TYPE PRODUCTS AND APPLY LOG TRANSFORMATION*/
+64         %MACRO FEATURE_ENG_SPEND2(D);
+65         %LET TIME=(30, 60, 90, 180, 365);
+66         %LET TP=(G,S,O);
+67         	%DO J=1 %TO 5;
+68         	%LET TM=%SCAN(&TIME.,&J.);
+69         		%DO T=1 %TO 3;
+70         		%LET P=%SCAN(&TP., &T.);
+71         			PROC SQL;
+72         				CREATE TABLE DIR.X1 AS
+73         				SELECT ID, &D._DAY, &D._TYPE, &D., MAX(&D._DAY)-&TM. AS DAY_&TM. FROM DIR.SAMPLE_&D.
+74         				GROUP BY ID;
+75
+76         				CREATE TABLE DIR.&D._&TM._&P. AS
+77         				SELECT ID,
+78         				LOG(MIN(&D.)) AS &D._&TM._&P._MIN_LOG,
+79         				LOG(MAX(&D.)) AS &D._&TM._&P._MAX_LOG,
+80         				LOG(STD(&D.)) AS &D._&TM._&P._STD_LOG,
+81         				LOG(MEAN(&D.)) AS &D._&TM._&P._AVG_LOG,
+82         				LOG(COUNT(&D.)) AS &D._&TM._&P._CNT_LOG
+83         				FROM DIR.X1
+84         				WHERE &D._TYPE="&P." AND &D._DAY>DAY_&TM.
+85         				GROUP BY ID;
+86         			QUIT;
+87         			PROC DATASETS LIB=DIR;
+88         				 DELETE X1;
+89         				 QUIT;
+90         			RUN;
+91         		%END;
+92         	%END;
+93         %MEND;
+94
+95         %FEATURE_ENG_SPEND2(SPEND);
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_30_G created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_365_ALL                    DATA
+       6    SPEND_60_ALL                     DATA
+       7    SPEND_90_ALL                     DATA
+       8    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_30_S created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_S                       DATA
+       6    SPEND_365_ALL                    DATA
+       7    SPEND_60_ALL                     DATA
+       8    SPEND_90_ALL                     DATA
+       9    X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_30_O created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_90_ALL                     DATA
+       10   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_60_G created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_90_ALL                     DATA
+       11   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_60_S created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_60_S                       DATA
+       11   SPEND_90_ALL                     DATA
+       12   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_60_O created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_60_O                       DATA
+       11   SPEND_60_S                       DATA
+       12   SPEND_90_ALL                     DATA
+       13   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_90_G created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_60_O                       DATA
+       11   SPEND_60_S                       DATA
+       12   SPEND_90_ALL                     DATA
+       13   SPEND_90_G                       DATA
+       14   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_90_S created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_60_O                       DATA
+       11   SPEND_60_S                       DATA
+       12   SPEND_90_ALL                     DATA
+       13   SPEND_90_G                       DATA
+       14   SPEND_90_S                       DATA
+       15   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_90_O created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_30_ALL                     DATA
+       4    SPEND_30_G                       DATA
+       5    SPEND_30_O                       DATA
+       6    SPEND_30_S                       DATA
+       7    SPEND_365_ALL                    DATA
+       8    SPEND_60_ALL                     DATA
+       9    SPEND_60_G                       DATA
+       10   SPEND_60_O                       DATA
+       11   SPEND_60_S                       DATA
+       12   SPEND_90_ALL                     DATA
+       13   SPEND_90_G                       DATA
+       14   SPEND_90_O                       DATA
+       15   SPEND_90_S                       DATA
+       16   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_180_G created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_30_ALL                     DATA
+       5    SPEND_30_G                       DATA
+       6    SPEND_30_O                       DATA
+       7    SPEND_30_S                       DATA
+       8    SPEND_365_ALL                    DATA
+       9    SPEND_60_ALL                     DATA
+       10   SPEND_60_G                       DATA
+       11   SPEND_60_O                       DATA
+       12   SPEND_60_S                       DATA
+       13   SPEND_90_ALL                     DATA
+       14   SPEND_90_G                       DATA
+       15   SPEND_90_O                       DATA
+       16   SPEND_90_S                       DATA
+       17   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_180_S created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_180_S                      DATA
+       5    SPEND_30_ALL                     DATA
+       6    SPEND_30_G                       DATA
+       7    SPEND_30_O                       DATA
+       8    SPEND_30_S                       DATA
+       9    SPEND_365_ALL                    DATA
+       10   SPEND_60_ALL                     DATA
+       11   SPEND_60_G                       DATA
+       12   SPEND_60_O                       DATA
+       13   SPEND_60_S                       DATA
+       14   SPEND_90_ALL                     DATA
+       15   SPEND_90_G                       DATA
+       16   SPEND_90_O                       DATA
+       17   SPEND_90_S                       DATA
+       18   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_180_O created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_180_O                      DATA
+       5    SPEND_180_S                      DATA
+       6    SPEND_30_ALL                     DATA
+       7    SPEND_30_G                       DATA
+       8    SPEND_30_O                       DATA
+       9    SPEND_30_S                       DATA
+       10   SPEND_365_ALL                    DATA
+       11   SPEND_60_ALL                     DATA
+       12   SPEND_60_G                       DATA
+       13   SPEND_60_O                       DATA
+       14   SPEND_60_S                       DATA
+       15   SPEND_90_ALL                     DATA
+       16   SPEND_90_G                       DATA
+       17   SPEND_90_O                       DATA
+       18   SPEND_90_S                       DATA
+       19   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_365_G created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_180_O                      DATA
+       5    SPEND_180_S                      DATA
+       6    SPEND_30_ALL                     DATA
+       7    SPEND_30_G                       DATA
+       8    SPEND_30_O                       DATA
+       9    SPEND_30_S                       DATA
+       10   SPEND_365_ALL                    DATA
+       11   SPEND_365_G                      DATA
+       12   SPEND_60_ALL                     DATA
+       13   SPEND_60_G                       DATA
+       14   SPEND_60_O                       DATA
+       15   SPEND_60_S                       DATA
+       16   SPEND_90_ALL                     DATA
+       17   SPEND_90_G                       DATA
+       18   SPEND_90_O                       DATA
+       19   SPEND_90_S                       DATA
+       20   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_365_S created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_180_O                      DATA
+       5    SPEND_180_S                      DATA
+       6    SPEND_30_ALL                     DATA
+       7    SPEND_30_G                       DATA
+       8    SPEND_30_O                       DATA
+       9    SPEND_30_S                       DATA
+       10   SPEND_365_ALL                    DATA
+       11   SPEND_365_G                      DATA
+       12   SPEND_365_S                      DATA
+       13   SPEND_60_ALL                     DATA
+       14   SPEND_60_G                       DATA
+       15   SPEND_60_O                       DATA
+       16   SPEND_60_S                       DATA
+       17   SPEND_90_ALL                     DATA
+       18   SPEND_90_G                       DATA
+       19   SPEND_90_O                       DATA
+       20   SPEND_90_S                       DATA
+       21   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+NOTE: PROC SQL 
+
+NOTE: Table DIR.X1 created.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table DIR.SPEND_365_O created.
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    SAMPLE_SPEND                     DATA
+       2    SPEND_180_ALL                    DATA
+       3    SPEND_180_G                      DATA
+       4    SPEND_180_O                      DATA
+       5    SPEND_180_S                      DATA
+       6    SPEND_30_ALL                     DATA
+       7    SPEND_30_G                       DATA
+       8    SPEND_30_O                       DATA
+       9    SPEND_30_S                       DATA
+       10   SPEND_365_ALL                    DATA
+       11   SPEND_365_G                      DATA
+       12   SPEND_365_O                      DATA
+       13   SPEND_365_S                      DATA
+       14   SPEND_60_ALL                     DATA
+       15   SPEND_60_G                       DATA
+       16   SPEND_60_O                       DATA
+       17   SPEND_60_S                       DATA
+       18   SPEND_90_ALL                     DATA
+       19   SPEND_90_G                       DATA
+       20   SPEND_90_O                       DATA
+       21   SPEND_90_S                       DATA
+       22   X1                               DATA
+
+NOTE: Deleting DIR.X1 (memtype=DATA).
+96
+97
+98

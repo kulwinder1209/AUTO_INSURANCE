@@ -1,0 +1,170 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's D:\PROJECTS\DATA library */
+4          libname DIR "." ;
+NOTE: Library DIR assigned path=..
+5          data DIR.SAMPLE_CUSTOMERS;
+6            input ID AGE INCOME VISITS SCORE;
+7            datalines;
+28         ;
+29         run;
+NOTE: DATA DIR.SAMPLE_CUSTOMERS
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set DIR.SAMPLE_CUSTOMERS has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31
+32         /*******************************************************************************/
+33         /**********************BASIC TREATMENT FOR ONE TABLE****************************/
+34         /*******************************************************************************/
+35
+36         /*GET A STATISTIC SUMMARY FOR NUMERIC VARIABLES*/
+37         PROC MEANS DATA=DIR.SAMPLE_CUSTOMERS;
+38         	VAR _NUMERIC_;
+39         	OUTPUT OUT=DIR.NX1 (DROP = _TYPE_ _FREQ_);
+40         RUN;
+NOTE: PROC MEANS
+NOTE: Output dataset DIR.NX1 has 5 observations and 6 variables.
+NOTE: PROC MEANS statement used.
+41         /*GET THE NUMBER OF MISSING VALUES*/
+42         PROC MEANS DATA=DIR.SAMPLE_CUSTOMERS;
+43         	VAR _NUMERIC_;
+44         	OUTPUT OUT=DIR.MX1 (DROP = _TYPE_ _FREQ_) NMISS=;
+45         RUN;
+NOTE: PROC MEANS
+NOTE: Output dataset DIR.MX1 has 1 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+46         /*ADD COLUMN OF _STAT_ WITH VALUE OF 'NMISS'*/
+47         DATA DIR.MX2;
+48         	SET DIR.MX1;
+49         	_STAT_='NMISS';
+50         RUN;
+NOTE: DATA DIR.MX2
+
+
+NOTE: There were 1 observations read from the data set DIR.MX1.
+NOTE: The data set DIR.MX2 has 1 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         /*TANSPOSE DATA INTO FIELDS FROM _STAT_*/
+52         PROC TRANSPOSE DATA=DIR.NX1 OUT=DIR.NX2;
+53         	ID _STAT_;
+54         	VAR _NUMERIC_;
+55         RUN;
+NOTE: PROC TRANSPOSE data=DIR.NX1
+
+NOTE: The data set DIR.NX2 has 5 observations and 6 variables.
+56         /*TRANSPOSE MISSING VALUE DATA WITH THE SAME WAY*/
+57         PROC TRANSPOSE DATA=DIR.MX2 OUT=DIR.MX3;
+58         	ID _STAT_;
+59         	VAR _NUMERIC_;
+60         RUN;
+NOTE: PROC TRANSPOSE data=DIR.MX2
+
+NOTE: The data set DIR.MX3 has 5 observations and 2 variables.
+61         /*JOIN TWO TRANSPOSED TABLES*/
+62         PROC SQL;
+63         	CREATE TABLE DIR.SUMMARY_CUSTOMERS AS
+64         	SELECT A._NAME_, A.N, A.MIN, A.MAX, A.MEAN, B.NMISS
+65         	FROM DIR.NX2 AS A, DIR.MX3 AS B
+66         	WHERE A._NAME_=B._NAME_;
+67         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table DIR.SUMMARY_CUSTOMERS created.
+NOTE: PROC SQL statement used.
+68
+69         /*CLEAN THE WORKING TABLES*/
+70         PROC DATASETS LIB=DIR;
+71         	 DELETE MX1 MX2 MX3 NX1 NX2;
+72         	 QUIT;
+NOTE: PROC DATASETS library=DIR
+
+NOTE: 
+                       Directory
+
+       Libref             DIR
+       Engine             PARQUET
+       Physical Name      ./.
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    MX1                              DATA
+       2    MX2                              DATA
+       3    MX3                              DATA
+       4    NX1                              DATA
+       5    NX2                              DATA
+       6    SAMPLE_CUSTOMERS                 DATA
+       7    SUMMARY_CUSTOMERS                DATA
+
+NOTE: Deleting DIR.MX1 (memtype=DATA).
+NOTE: Deleting DIR.MX2 (memtype=DATA).
+NOTE: Deleting DIR.MX3 (memtype=DATA).
+NOTE: Deleting DIR.NX1 (memtype=DATA).
+NOTE: Deleting DIR.NX2 (memtype=DATA).
+73         RUN;
+74
+75         /*DEFINE THE STRATEGICAL TREATMENT OF MISSING VALUES. THE SOLUTIONS INCLUDE:
+76         CREATING NEW COLUMN - NONMISS, MISS_PCT, MISS, REP, DROP, AND RELATED CODE IN TEXT - MISS_CODE, REP_CODE, DROP_CODE,
+77         WHICH WILL BE APPLIED BY THE LATER DATA STEPS
+78         	--THE TREAMENT DEFINITIONS:
+79         	IF NMISS<5%, THEN FILL WITH MEAN;
+80         	IF NMISS 5~30%, THEN FILL WITH MEAN + MISSING INDICATOR;
+81         	IF NMISS 30~80%, MISSING INDICATOR + DROP FIELD;
+82         	IF NMISS>80%, DROP FIELD;
+83         */
+84         DATA DIR.SUMMARY_CUSTOMERS;
+85         	SET DIR.SUMMARY_CUSTOMERS;
+86         	NONMISS=N;
+87         	MISS_PCT=NMISS/(N+NMISS)*100;
+88             IF (MISS_PCT >5 AND MISS_PCT<80) THEN MISS='Y'; ELSE MISS='N';
+89         	IF (MISS_PCT>0 AND MISS_PCT<30) THEN REP='Y'; ELSE REP='N';
+90         	IF (MISS_PCT >30) THEN DROP='Y'; ELSE DROP='N';
+91         	IF MISS='Y' THEN MISS_CODE='IF '||COMPRESS(_NAME_)||'=. THEN '||COMPRESS(_NAME_)||'_IND=1; ELSE '||COMPRESS(_NAME_)||'_IND=0';
+92         	IF REP='Y' THEN REP_CODE='IF '||COMPRESS(_NAME_)||'=. THEN '||COMPRESS(_NAME_)||'='||MEAN;
+93         	IF DROP='Y' THEN DROP_CODE='DROP '||COMPRESS(_NAME_);
+94         RUN;
+NOTE: DATA DIR.SUMMARY_CUSTOMERS
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      92:87
+
+NOTE: There were 5 observations read from the data set DIR.SUMMARY_CUSTOMERS.
+NOTE: The data set DIR.SUMMARY_CUSTOMERS has 5 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         /*SELECT TREATMENT CODE INTO MACRO VARIABLES*/
+97         PROC SQL;
+98         SELECT MISS_CODE INTO :M_MISS_CODE SEPARATED BY ';' FROM DIR.SUMMARY_CUSTOMERS WHERE MISS='Y';
+99         SELECT REP_CODE INTO :M_REP_CODE SEPARATED BY ';' FROM DIR.SUMMARY_CUSTOMERS WHERE REP='Y';
+100        SELECT DROP_CODE INTO :M_DROP_CODE SEPARATED BY ';' FROM DIR.SUMMARY_CUSTOMERS WHERE DROP='Y';
+101        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+102
+103        /*APPLY MACRO VARIABLES TO DATA STEP FOR SAMPLE CUSTOMERS*/
+104        DATA DIR.SAMPLE_CUSTOMERS;
+105        SET DIR.SAMPLE_CUSTOMERS;
+106        &M_MISS_CODE.;
+107        &M_REP_CODE.;
+108        &M_DROP_CODE.;
+109        RUN;
+NOTE: DATA DIR.SAMPLE_CUSTOMERS
+
+
+NOTE: There were 20 observations read from the data set DIR.SAMPLE_CUSTOMERS.
+NOTE: The data set DIR.SAMPLE_CUSTOMERS has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+110
+111

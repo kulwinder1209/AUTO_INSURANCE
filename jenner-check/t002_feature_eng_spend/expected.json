@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-28T14:05:29.465249Z",
+  "_captured_run_id": "r_bba416af50cf4f4985697ba3782baac6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DIR.SAMPLE_SPEND has 60 observations and 4 variables.",
+    "NOTE: PROC SQL",
+    "NOTE: PROC SQL statement used.",
+    "NOTE: PROC DATASETS library=DIR"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

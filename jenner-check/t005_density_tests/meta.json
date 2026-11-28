@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_density_tests",
+  "source_file": "Auto INSURANCE.sas",
+  "source_blob_sha": "0ee6fff6138caf76efcd9ba9d58dfdf34cfc2ca3",
+  "source_commit": "2d0dd6e92ffc609ba1b30e27e3e66400cd73c713",
+  "notes": "Density by claim status: PROC MEANS/UNIVARIATE/GLM/NPAR1WAY/TTEST (lines 280-284, 500-576); mock tables in autoexec."
+}

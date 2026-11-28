@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_feature_eng_spend",
+  "source_file": "Feature_engineering.sas",
+  "source_blob_sha": "3b617910256562725a4f141ba1b1c4c4ffd42ca7",
+  "source_commit": "2d0dd6e92ffc609ba1b30e27e3e66400cd73c713",
+  "notes": "FEATURE_ENG_SPEND1/2 macros over time windows; script is the author's file with the D:\\ LIBNAME supplied by autoexec; 60 mock spend rows."
+}

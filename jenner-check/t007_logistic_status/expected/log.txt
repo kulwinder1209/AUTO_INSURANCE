@@ -1,0 +1,165 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's KATE library */
+4          libname KATE ".";
+NOTE: Library KATE assigned path=..
+5          /* small deterministic KATE.INSURANCE table (same columns as the merged freq+sev data) */
+6          data KATE.Insurance;
+7            length Brand $26 Gas $7 Region $18 Power $2;
+8            do PolicyID = 1 to 100;
+9              ClaimNb = (mod(PolicyID, 4) = 0) + (mod(PolicyID, 19) = 0);
+10             Exposure = 0.25 + mod(PolicyID * 7, 75) / 100;
+11             Power = substr("defgh", mod(PolicyID, 5) + 1, 1);
+12             CarAge = mod(PolicyID * 3, 12) + 1;
+13             DriverAge = 20 + 8 * mod(PolicyID * 3, 8);
+14             Brand = scan("Renault, Nissan or Citroen|Volkswagen, Audi, Skoda or Seat|Opel, General Motors or Ford|Fiat|Japanese (except Nissan) or Korean", mod(PolicyID * 3, 5) + 1, "|");
+15             if mod(PolicyID, 3) = 0 then Gas = "Diesel"; else Gas = "Regular";
+16             Region = scan("Centre|Ile-de-France|Bretagne|Pays-de-la-Loire", mod(PolicyID, 4) + 1, "|");
+17             Density = 50 + 400 * mod(PolicyID, 6);
+18             if ClaimNb > 0 then Severity = 500 + mod(PolicyID * 131, 4000); else Severity = 0;
+19             output;
+20           end;
+21         run;
+NOTE: DATA KATE.INSURANCE
+
+
+NOTE: The data set KATE.INSURANCE has 100 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22         /* stand-in for KATE.INS_TOTAL: KATE.INSURANCE plus the age-band columns */
+23         data KATE.Ins_Total;
+24           set KATE.Insurance;
+25           length Age_group $15 CarAge_group $15;
+26           if DriverAge <= 20 then Age_group = "< 20";
+27           else if DriverAge <= 30 then Age_group = "21-30";
+28           else if DriverAge <= 40 then Age_group = "31-40";
+29           else if DriverAge <= 50 then Age_group = "41-50";
+30           else if DriverAge <= 60 then Age_group = "51-60";
+31           else if DriverAge <= 70 then Age_group = "61-70";
+32           else Age_group = "70 > ";
+33           if CarAge <= 5 then CarAge_group = "0-5";
+34           else if CarAge <= 10 then CarAge_group = "6-10";
+35           else if CarAge <= 15 then CarAge_group = "11-15";
+36           else if CarAge <= 20 then CarAge_group = "16-20";
+37           else if CarAge <= 25 then CarAge_group = "21-25";
+38           else CarAge_group = "25 > ";
+39         run;
+NOTE: DATA KATE.INS_TOTAL
+
+
+NOTE: There were 100 observations read from the data set KATE.INSURANCE.
+NOTE: The data set KATE.INS_TOTAL has 100 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         data Kate.Ins;
+42         set  Kate.Ins_Total;
+43         if ClaimNb = 0 then Status= 'NoClaims';
+44         else Status= 'Claim';
+45         run;
+NOTE: DATA KATE.INS
+
+
+NOTE: There were 100 observations read from the data set KATE.INS_TOTAL.
+NOTE: The data set KATE.INS has 100 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         DATA Kate.Ins1;
+47          SET Kate.Ins;
+48          Frequency = ClaimNb/ exposure;
+49          PureClaim = Severity/Exposure;
+50         RUN;
+NOTE: DATA KATE.INS1
+
+
+NOTE: There were 100 observations read from the data set KATE.INS.
+NOTE: The data set KATE.INS1 has 100 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         data KATE.Ins(drop=PolicyID); *droping policy id since it has no use for our data;
+52         set Kate.Ins1;
+53         run;
+NOTE: DATA KATE.INS
+
+
+NOTE: There were 100 observations read from the data set KATE.INS1.
+NOTE: The data set KATE.INS has 100 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54         proc surveyselect data=Kate.Ins
+55             out= MODEL_DATA /*exports to work library*/
+56             method=SRS    /*simple random sampling*/
+57             samprate=0.8     /* Wanted Training Dataset 80% */
+58             seed=1357924
+59             outall; /*includes all observations from the input data set
+60         	         and also each observation�s selection status*/
+61         run;
+NOTE: PROC SURVEYSELECT data=KATE.INS
+
+62
+63         PROC FREQ DATA = MODEL_DATA;
+64          TABLE Selected;
+65         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+66         proc print data=model_data (obs=5);run;
+NOTE: PROC PRINT data=WORK.MODEL_DATA
+
+NOTE: PROC PRINT completed: 5 observations printed, 16 variables
+67
+68         DATA TRAINING TESTING;
+69          SET MODEL_DATA;
+70          IF Selected EQ 1 THEN OUTPUT TRAINING;
+71          ELSE OUTPUT TESTING;
+72         RUN;
+NOTE: DATA WORK.TRAINING WORK.TESTING
+
+NOTE: Multi-output DATA step splits stream into: TRAINING TESTING
+
+NOTE: There were 100 observations read from the data set WORK.MODEL_DATA.
+NOTE: The data set WORK.TRAINING has 80 observations and 16 variables.
+NOTE: The data set WORK.TESTING has 20 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73
+74         proc contents data=TRAINING;run;
+NOTE: PROC CONTENTS data=WORK.TRAINING
+
+75         proc contents data=testing;run;
+NOTE: PROC CONTENTS data=WORK.TESTING
+
+76
+77
+78         proc logistic data=MODEL_DATA descending;
+79         where selected = 1;
+80         class Exposure Power carage driverage brand gas region density severity;
+81         model status(event= 'claim') = Exposure Power carage driverage brand gas region density severity /
+82         selection=stepwise expb stb lackfit;
+83         output out = temp p=new;
+84         store insurance_logistic;
+85         run;
+NOTE: PROC LOGISTIC data=WORK.MODEL_DATA
+
+NOTE: Output dataset WORK.TEMP written with 80 observations.
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
